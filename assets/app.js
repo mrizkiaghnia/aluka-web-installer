@@ -234,7 +234,7 @@
       writer.releaseLock();
       writer = null;
 
-      const deadline = Date.now() + 40000;
+      const deadline = Date.now() + 55000;
       while (Date.now() < deadline) {
         const result = await serialText.next(Math.max(1, deadline - Date.now()));
         if (result.timeout) break;
@@ -250,7 +250,7 @@
           finished = true;
           networkConfigState.textContent = 'WIFI CONNECTED';
           networkConfigState.className = 'usb-state-pill ready';
-          setNetworkStatus(`Konfigurasi tersimpan. Aluka terhubung ke Wi-Fi. IP Aluka: ${connected[1].trim()}`, 'ready');
+          setNetworkStatus(`Wi-Fi berhasil tersambung. IP Aluka: ${connected[1].trim()}. Pastikan laptop/backend memakai Wi-Fi/router yang sama, lalu cek dashboard koneksi lokal di bawah.`, 'ready');
           wifiPasswordInput.value = '';
           break;
         }
@@ -258,7 +258,7 @@
           finished = true;
           networkConfigState.textContent = 'WIFI FAILED';
           networkConfigState.className = 'usb-state-pill bad';
-          setNetworkStatus('Konfigurasi tersimpan, tetapi Aluka gagal tersambung. Periksa SSID/password dan coba lagi.', 'error');
+          setNetworkStatus('Wi-Fi gagal tersambung. Periksa SSID/password. Pilih SSID yang sama persis dengan Wi-Fi laptop tempat backend berjalan; jika laptop memakai hotspot HP, Aluka juga harus memakai hotspot itu.', 'error');
           break;
         }
       }
@@ -267,7 +267,7 @@
         if (saved) {
           networkConfigState.textContent = 'CONFIG SAVED';
           networkConfigState.className = 'usb-state-pill warn';
-          setNetworkStatus('Pengaturan sudah tersimpan di XIAO, tetapi status Wi-Fi belum terkonfirmasi. Periksa jaringan dan coba lagi bila perlu.', 'warn');
+          setNetworkStatus('Pengaturan tersimpan di XIAO, tetapi koneksi Wi-Fi belum terkonfirmasi. Pastikan SSID/password benar dan sama dengan Wi-Fi laptop/backend.', 'warn');
           finished = true;
         } else {
           throw new Error('Aluka tidak mengonfirmasi penyimpanan Wi-Fi. Pastikan firmware ALUKA v3.55 masih berjalan dan kabel USB data tetap terhubung, lalu coba simpan sekali lagi.');
