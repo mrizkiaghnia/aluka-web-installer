@@ -201,7 +201,7 @@
     saveNetworkButton.textContent = 'Mengirim konfigurasi…';
     networkConfigState.textContent = 'CHECKING USB';
     networkConfigState.className = 'usb-state-pill warn';
-    setNetworkStatus('Memastikan XIAO siap menerima konfigurasi melalui USB…', 'warn');
+    setNetworkStatus('Membuka koneksi USB ke Aluka…', 'warn');
 
     let openedHere = false;
     let reader = null;
@@ -221,22 +221,12 @@
       const serialText = createSerialTextReader(reader);
       const encoder = new TextEncoder();
 
-      // Opening native USB CDC can reset some ESP32-S3 boards. Send repeated PINGs
-      // until the firmware loop answers, so the configuration line is not lost at boot.
-      setNetworkStatus('Menunggu Aluka siap di USB…', 'warn');
-      const pingDeadline = Date.now() + 60000;
-      let pongReceived = false;
-      while (Date.now() < pingDeadline && !pongReceived) {
-        await writer.write(encoder.encode('ALUKA_PING\n'));
-        const remaining = Math.max(1, pingDeadline - Date.now());
-        const result = await serialText.next(Math.min(1500, remaining));
-        if (result.done) throw new Error('Koneksi USB terputus saat menunggu respons XIAO.');
-        pongReceived = serialText.text.includes('ALUKA_PONG');
-      }
-      if (!pongReceived) {
-        throw new Error('XIAO belum merespons melalui USB. Pastikan firmware ALUKA v3.54.2 sudah terpasang, lalu cabut-pasang USB dan pilih port kembali.');
-      }
-
+      // Firmware factory v3.55 menerima ALUKA_CONFIG langsung melalui handleSerial().
+      // Ia tidak menyediakan endpoint ALUKA_PING/PONG. Beri waktu bagi USB CDC/ESP32-S3
+      // menyelesaikan kemungkinan auto-reset saat port dibuka; loop akan memproses
+      // konfigurasi setelah setup() selesai.
+      setNetworkStatus('USB tersambung. Menyiapkan Aluka untuk menerima Wi-Fi…', 'warn');
+      await new Promise(resolve => setTimeout(resolve, 1800));
       serialText.clear();
       setNetworkStatus('Aluka siap. Mengirim konfigurasi Wi-Fi dan backend…', 'warn');
       const command = `ALUKA_CONFIG|${encodeURIComponent(ssid)}|${encodeURIComponent(password)}|${encodeURIComponent(host)}|${port}\n`;
@@ -280,7 +270,7 @@
           setNetworkStatus('Pengaturan sudah tersimpan di XIAO, tetapi status Wi-Fi belum terkonfirmasi. Periksa jaringan dan coba lagi bila perlu.', 'warn');
           finished = true;
         } else {
-          throw new Error('Tidak menerima konfirmasi konfigurasi dari XIAO. Coba pilih ulang port USB dan kirim kembali.');
+          throw new Error('Aluka tidak mengonfirmasi penyimpanan Wi-Fi. Pastikan firmware ALUKA v3.55 masih berjalan dan kabel USB data tetap terhubung, lalu coba simpan sekali lagi.');
         }
       }
     } catch (error) {
