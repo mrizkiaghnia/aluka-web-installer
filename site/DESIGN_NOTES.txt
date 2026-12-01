@@ -1,0 +1,11 @@
+ALUKA WEB INSTALLER v0.5 — APPLE-INSPIRED DARK MODE
+
+Visual direction: minimal, dark, near-black canvas, subtle ambient gradient, pastel-pink accent, large typography, original ALUKA identity.
+
+Functions:
+- USB serial port chooser with VID/PID details and connect/disconnect state.
+- ESP Web Tools factory flash flow for Seeed XIAO ESP32-S3.
+- Network Setup form sends SSID, Wi-Fi password, backend laptop host/IP, and port over USB serial to ALUKA firmware v3.54.
+- Firmware stores these values using ESP32 Preferences/NVS.
+
+Factory binary is intentionally not included until built with the user's PlatformIO toolchain. Network setup is custom ALUKA serial provisioning, not Improv Wi-Fi. Backend IP is still entered manually; no mDNS auto-discovery is implemented.
