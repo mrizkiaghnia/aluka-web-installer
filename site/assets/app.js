@@ -126,7 +126,7 @@
       networkConfigState.textContent = 'USB READY';
       networkConfigState.className = 'usb-state-pill ready';
       if (!networkConfigStatus.classList.contains('ready') && !networkConfigStatus.classList.contains('error') && !networkConfigStatus.classList.contains('warn')) {
-        setNetworkStatus('Isi Wi-Fi dan alamat backend laptop, lalu simpan ke Aluka.', '');
+        setNetworkStatus('Isi Wi-Fi; backend laptop akan ditemukan otomatis. Lalu simpan ke Aluka.', '');
       }
     }
   }
@@ -184,8 +184,8 @@
       wifiPasswordInput.focus();
       return;
     }
-    if (!host || /[\s|]/.test(host) || host.length > 253 || host.toLowerCase() === 'localhost' || host === '127.0.0.1') {
-      setNetworkStatus('Masukkan alamat IP atau hostname laptop backend yang valid.', 'error');
+    if (host !== 'AUTO') {
+      setNetworkStatus('Mode backend otomatis harus tetap AUTO.', 'error');
       backendHostInput.focus();
       return;
     }
