@@ -1,6 +1,6 @@
 {
-  "name": "ALUKA AI",
-  "version": "0.5.7-auto-backend-discovery",
+  "name": "ALUKA AI — Factory Recovery",
+  "version": "0.5.8-factory-recovery",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,8 +8,8 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "firmware/aluka-xiao-esp32s3.update.bin",
-          "offset": 65536
+          "path": "firmware/aluka-xiao-esp32s3.factory.bin",
+          "offset": 0
         }
       ]
     }

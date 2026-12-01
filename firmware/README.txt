@@ -1,13 +1,12 @@
-ALUKA v0.5.6 — AUTO BACKEND DISCOVERY
+ALUKA v0.5.8 — FACTORY RECOVERY
 
-Installer menggunakan image app-only yang ditulis pada offset 0x10000.
-Manifest tidak meminta erase seluruh flash, agar Wi-Fi/NVS yang tersimpan tetap dipertahankan.
+The public installer is temporarily configured to restore the complete ALUKA factory image.
+It writes firmware/aluka-xiao-esp32s3.factory.bin at offset 0x0.
+The factory image is 905,136 bytes. It is separate from the app-only update image.
 
-Firmware: ALUKA v3.55.0
-Backend address: AUTO via LAN UDP discovery
-Backend audio port: 82
-Update image: aluka-xiao-esp32s3.update.bin
-Size: 839600 bytes
-SHA-256: 0FA1E3502E13C1D5BDA06497080A52D7F833B6984C95FB13BE4EF54C5894CB15
-
-Catatan: laptop dan XIAO harus tersambung ke jaringan Wi-Fi yang sama, dan layanan backend discovery harus berjalan pada laptop.
+IMPORTANT:
+- Disconnect battery and all external power. Use USB only during recovery.
+- The erase confirmation must be shown. Leave "Erase device" UNCHECKED; the factory image contains the image regions required for boot.
+- The previous checked erase may have cleared NVS, so saved Wi-Fi settings may be gone. After recovery, re-enter Wi-Fi credentials with "Simpan konfigurasi ke Aluka".
+- This recovery image is for Seeed Studio XIAO ESP32-S3, not Sense-specific variant firmware assumptions.
+- Hardware flashing has not been physically verified in this session.

@@ -1,16 +1,16 @@
 {
   "product": "ALUKA AI",
-  "version": "0.5.7-auto-backend-discovery",
+  "version": "0.5.8-factory-recovery",
   "firmwareVersion": "3.55.0",
   "chipFamily": "ESP32-S3",
   "board": "Seeed Studio XIAO ESP32-S3",
   "platformioEnvironment": "seeed_xiao_esp32s3",
   "sourceFile": "ALUKA_main_v345_TFT_DoubleReset_v355_AutoBackend_Discovery.cpp",
   "sourceSha256": "7D0BE87B797FFD6A7FC469FF5D709E9295D196F915D0CFD93EB6FC169A4F9859",
-  "binaryFile": "aluka-xiao-esp32s3.update.bin",
-  "flashOffset": 65536,
-  "bytes": 839600,
-  "sha256": "0FA1E3502E13C1D5BDA06497080A52D7F833B6984C95FB13BE4EF54C5894CB15",
+  "binaryFile": "aluka-xiao-esp32s3.factory.bin",
+  "flashOffset": 0,
+  "bytes": 905136,
   "hardwareVerified": false,
-  "warning": "App-only update. Physical flashing and robot subsystem tests have not yet been verified."
+  "warning": "Full factory image intended for recovery after flash erase. This will restore bootloader, partition table and application; previously erased Wi-Fi/NVS configuration must be entered again. Physical recovery not yet verified.",
+  "imageType": "merged-factory"
 }
