@@ -367,7 +367,7 @@
       // adalah hasil TypeScript mentah yang masih memiliki bare import "tslib".
       // Bundle dist/web/install-button.js sudah menggabungkan dependensinya dan
       // mendaftarkan ewt-install-dialog melalui connect -> install-dialog.
-      const moduleLoad = import('https://unpkg.com/esp-web-tools@10.5.3/dist/web/install-button.js?module');
+      const moduleLoad = import('https://esm.sh/esp-web-tools@10.1.1/dist/install-dialog.js?bundle');
       let moduleTimer;
       try {
         await Promise.race([
