@@ -149,7 +149,7 @@
               </div>
               <span class="usb-state-pill" id="network-config-state">WAITING FOR USB</span>
             </div>
-            <p class="network-config-copy">Masukkan jaringan Wi-Fi yang akan dipakai Aluka. Alamat backend laptop akan ditemukan otomatis selama laptop dan Aluka berada pada jaringan Wi-Fi yang sama. Konfigurasi dikirim langsung ke XIAO melalui kabel USB.</p>
+            <p class="network-config-copy">PENTING: pilih Wi-Fi yang SAMA dengan laptop tempat backend Aluka berjalan. Kalau laptop memakai hotspot HP, pilih SSID hotspot itu juga. IP backend akan ditemukan otomatis; jaringan Guest / Client Isolation bisa memblokir koneksi antarperangkat. Konfigurasi dikirim langsung ke XIAO melalui USB.</p>
             <form id="network-config-form" autocomplete="off">
               <div class="network-field-grid">
                 <label class="network-field"><span>Wi-Fi name (SSID)</span><input id="wifi-ssid" name="ssid" type="text" maxlength="32" placeholder="Nama Wi-Fi / hotspot" required autocomplete="off"></label>
@@ -162,7 +162,7 @@
                 <span class="network-config-status" id="network-config-status" role="status" aria-live="polite">Pilih port USB terlebih dahulu untuk mengaktifkan konfigurasi jaringan.</span>
               </div>
             </form>
-            <p class="network-config-footnote">SSID dan password dikirim melalui USB serial dan disimpan di memori NVS XIAO. Website tidak menyimpan kredensial tersebut.</p>
+            <p class="network-config-footnote">SSID dan password dikirim melalui USB dan disimpan di memori XIAO. Website tidak menyimpan kredensial. Setelah tersambung, pastikan laptop dan Aluka berada di Wi-Fi/router yang sama. <a href="http://127.0.0.1:8765" target="_blank" rel="noopener noreferrer">Buka dashboard koneksi lokal ↗</a></p>
           </section>
           <div class="install-main"><div class="install-main-copy"><h3 id="action-title">Everything starts here.</h3><p id="action-description">Sambungkan XIAO ESP32-S3 menggunakan kabel USB-C data untuk memulai.</p></div>
             <button type="button" id="install-button" class="button button-primary install-button" disabled>Install firmware <span>↗</span></button>
