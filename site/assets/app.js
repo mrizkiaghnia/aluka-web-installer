@@ -365,8 +365,8 @@
       // ESP Web Tools' dialog accepts an existing SerialPort, so the user chooses the port only once.
       // Gunakan browser bundle resmi ESP Web Tools. File dist/install-dialog.js
       // adalah hasil TypeScript mentah yang masih memiliki bare import "tslib".
-      // Bundle dist/web/install-button.js sudah menggabungkan dependensinya dan
-      // mendaftarkan ewt-install-dialog melalui connect -> install-dialog.
+      // ESM bundler menggabungkan dependensi bare import (termasuk tslib)
+      // dan memuat modul dialog secara langsung.
       const moduleLoad = import('https://esm.sh/esp-web-tools@10.1.1/dist/install-dialog.js?bundle');
       let moduleTimer;
       try {

@@ -11,6 +11,11 @@
   "flashOffset": 0,
   "bytes": 905136,
   "hardwareVerified": false,
-  "warning": "Full factory image intended for recovery after flash erase. This will restore bootloader, partition table and application; previously erased Wi-Fi/NVS configuration must be entered again. Physical recovery not yet verified.",
-  "imageType": "merged-factory"
+  "warning": "Binary structure and payload hashes audited. Physical flashing, boot, and TFT/motor/audio hardware tests have not been verified.",
+  "imageType": "merged-factory",
+  "sha256": "3967499A7EF53DD1BE689699EDA450F52EF985F7DB39874B4F639BCC7D4849D4",
+  "updateFile": "aluka-xiao-esp32s3.update.bin",
+  "updateFlashOffset": 65536,
+  "updateBytes": 839600,
+  "updateSha256": "0FA1E3502E13C1D5BDA06497080A52D7F833B6984C95FB13BE4EF54C5894CB15"
 }
