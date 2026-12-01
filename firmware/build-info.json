@@ -1,0 +1,15 @@
+﻿{
+    "product":  "ALUKA AI",
+    "version":  "0.5.5-audited",
+    "chipFamily":  "ESP32-S3",
+    "board":  "Seeed Studio XIAO ESP32-S3",
+    "platformioEnvironment":  "seeed_xiao_esp32s3",
+    "sourceFile":  "ALUKA_main_v345_TFT_DoubleReset_v354_USB_Provisioning.cpp",
+    "sourceSha256":  "9D4F70AACB0A42864BFC1CF1F76D7C80D7CF29306739A2193907FDC787ACE432",
+    "binaryFile":  "aluka-xiao-esp32s3.factory.bin",
+    "bytes":  897968,
+    "sha256":  "DAFB9D56E0FF9FF80BD458A6FE9017955AE88789F9611F6E6C947E87A18BB87B",
+    "builtAtLocal":  "2026-12-01 13:33:32 +07:00",
+    "hardwareVerified":  false,
+    "warning":  "PlatformIO build and merge completed. Physical flashing and robot subsystem tests are still required."
+}
