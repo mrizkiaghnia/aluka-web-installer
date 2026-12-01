@@ -1,6 +1,6 @@
 {
   "name": "ALUKA AI",
-  "version": "0.5.6-auto-backend-discovery",
+  "version": "0.5.7-auto-backend-discovery",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
