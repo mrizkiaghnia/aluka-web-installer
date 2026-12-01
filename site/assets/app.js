@@ -125,7 +125,9 @@
     } else {
       networkConfigState.textContent = 'USB READY';
       networkConfigState.className = 'usb-state-pill ready';
-      if (!networkConfigStatus.classList.contains('ready') && !networkConfigStatus.classList.contains('error') && !networkConfigStatus.classList.contains('warn')) {
+      if (networkConfigStatus.textContent === 'Tunggu proses flash selesai sebelum mengirim konfigurasi jaringan.') {
+        setNetworkStatus('Proses flash sudah berhenti. Bila Wi-Fi lama masih sama, tidak perlu kirim konfigurasi ulang.', '');
+      } else if (!networkConfigStatus.classList.contains('ready') && !networkConfigStatus.classList.contains('error') && !networkConfigStatus.classList.contains('warn')) {
         setNetworkStatus('Isi Wi-Fi; backend laptop akan ditemukan otomatis. Lalu simpan ke Aluka.', '');
       }
     }
@@ -361,8 +363,25 @@
     let portOpened = false;
     try {
       // ESP Web Tools' dialog accepts an existing SerialPort, so the user chooses the port only once.
-      await import('https://unpkg.com/esp-web-tools@10.1.1/dist/install-dialog.js');
-      await customElements.whenDefined('ewt-install-dialog');
+      // Gunakan browser bundle resmi ESP Web Tools. File dist/install-dialog.js
+      // adalah hasil TypeScript mentah yang masih memiliki bare import "tslib".
+      // Bundle dist/web/install-button.js sudah menggabungkan dependensinya dan
+      // mendaftarkan ewt-install-dialog melalui connect -> install-dialog.
+      const moduleLoad = import('https://unpkg.com/esp-web-tools@10.5.3/dist/web/install-button.js?module');
+      let moduleTimer;
+      try {
+        await Promise.race([
+          moduleLoad,
+          new Promise((_, reject) => {
+            moduleTimer = setTimeout(() => reject(new Error('Modul installer tidak selesai dimuat dalam 20 detik. Muat ulang halaman dengan Ctrl+F5 lalu coba lagi.')), 20000);
+          })
+        ]);
+      } finally {
+        clearTimeout(moduleTimer);
+      }
+      if (!customElements.get('ewt-install-dialog')) {
+        throw new Error('Komponen dialog installer tidak berhasil didaftarkan. Muat ulang halaman dengan Ctrl+F5 lalu coba lagi.');
+      }
       await activePort.open({ baudRate: 115200, bufferSize: 8192 });
       portOpened = true;
       const dialog = document.createElement('ewt-install-dialog');
