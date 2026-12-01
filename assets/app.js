@@ -222,9 +222,10 @@
       const encoder = new TextEncoder();
 
       // Firmware factory v3.55 menerima ALUKA_CONFIG langsung melalui handleSerial().
-      // Ia tidak menyediakan endpoint ALUKA_PING/PONG. Beri waktu bagi USB CDC/ESP32-S3
-      // menyelesaikan kemungkinan auto-reset saat port dibuka; loop akan memproses
-      // konfigurasi setelah setup() selesai.
+      // Tidak perlu handshake tambahan. Buka port, beri waktu pada USB CDC/ESP32-S3
+      // untuk menyelesaikan kemungkinan auto-reset, lalu kirim konfigurasi satu kali.
+      // Jika setup() sedang mencoba Wi-Fi lama, command tetap menunggu di buffer USB
+      // sampai loop() mulai berjalan; karena itu konfirmasi diberi timeout lebih panjang.
       setNetworkStatus('USB tersambung. Menyiapkan Aluka untuk menerima Wi-Fi…', 'warn');
       await new Promise(resolve => setTimeout(resolve, 1800));
       serialText.clear();
