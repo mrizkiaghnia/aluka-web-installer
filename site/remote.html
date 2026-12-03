@@ -3,213 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050506">
-<meta name="description" content="ALUKA Remote Control — kendalikan gerakan robot Aluka melalui jaringan Wi-Fi lokal.">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="ALUKA Remote Control launcher untuk membuka kendali lokal dari iPhone, iPad, atau laptop.">
 <title>ALUKA — Remote Control</title>
-<link rel="icon" href="./assets/aluka-mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050506;--panel:#101013;--line:#29292f;--line2:#393940;--text:#f5f5f7;--muted:#a1a1aa;--soft:#6e6e78;--pink:#f3a8cb;--green:#7cd7b0;--red:#f0808a;--max:1120px;--sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--display:'Manrope','DM Sans',sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:14px var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}
-.ambient{position:fixed;pointer-events:none;filter:blur(110px);opacity:.1;border-radius:50%;z-index:-1}.ambient-a{width:420px;height:420px;background:#e66aa7;top:150px;left:calc(50% - 210px)}.ambient-b{width:350px;height:350px;background:#765bb4;right:-190px;bottom:-90px;opacity:.07}
-.nav-wrap{height:68px;position:sticky;top:0;z-index:10;background:#080809e8;backdrop-filter:blur(22px);border-bottom:1px solid #ffffff12}.nav{height:100%;max-width:var(--max);margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:9px;font:800 15px var(--display);letter-spacing:.13em}.brand-mark,.brand-mark svg{width:29px;height:29px;color:var(--pink)}.nav-links{display:flex;gap:30px;color:#a5a5ad;font-size:12px}.nav-links a:hover,.nav-links a.active{color:var(--pink)}.nav-cta{font-size:12px;color:#171116;background:var(--pink);padding:9px 15px;border-radius:999px;font-weight:700}.nav-cta span{padding-left:7px}
-main{max-width:var(--max);margin:auto;padding:58px 28px 0}.page-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.eyebrow{font:600 10px var(--sans);letter-spacing:.19em;color:#aaaab3;text-transform:uppercase}.page-head h1{font:800 clamp(38px,5vw,62px)/1.04 var(--display);letter-spacing:-.065em;margin:14px 0 12px}.page-head h1 span{background:linear-gradient(100deg,#fff 3%,#f1a8cb 48%,#bc91db 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.page-head p{max-width:570px;margin:0;color:var(--muted);font-size:14px;line-height:1.7}.network-chip{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--line2);border-radius:999px;color:#b8b7c0;font-size:10px;letter-spacing:.08em;white-space:nowrap;background:#ffffff04}.dot{width:7px;height:7px;border-radius:50%;background:#74747d}.dot.on{background:var(--green);box-shadow:0 0 12px #7cd7b080}
-.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(310px,.92fr);gap:18px;align-items:stretch}.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#141418,#0d0d10);box-shadow:inset 0 1px #ffffff08}.control-card{padding:24px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.card-head h2{font:700 13px var(--display);letter-spacing:.1em;margin:0}.micro-label{font:600 9px var(--sans);letter-spacing:.13em;color:var(--soft)}.dpad-wrap{display:grid;place-items:center;padding:7px 0 12px}.dpad{width:min(100%,360px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pad-btn{aspect-ratio:1.12;border:1px solid #48404a;border-radius:17px;background:linear-gradient(145deg,#242329,#15151a);color:#eeeaf0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 4px 0 #09090b,inset 0 1px #ffffff0d;transition:transform .12s,border-color .12s,background .12s}.pad-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #09090b}.pad-btn:disabled{opacity:.38;cursor:not-allowed}.pad-btn .arrow{font:500 clamp(30px,5vw,43px)/1 var(--sans);color:var(--pink)}.pad-btn .caption{font:700 9px var(--sans);letter-spacing:.12em;color:#b8b4bd}.pad-btn.center-stop{background:linear-gradient(145deg,#6e303b,#3b1d25);border-color:#98505b;box-shadow:0 4px 0 #251118,inset 0 1px #ffffff14}.pad-btn.center-stop .arrow,.pad-btn.center-stop .caption{color:#ffe8ed}.pad-btn.empty{visibility:hidden;pointer-events:none}
-.adjustments{border-top:1px solid #ffffff12;margin-top:8px;padding-top:18px}.adjustments h3{font:700 10px var(--sans);letter-spacing:.13em;color:#bdb9c2;margin:0 0 13px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:#9a97a1;font-size:10px;letter-spacing:.08em;margin:0 0 7px}.field input{width:100%;height:43px;border:1px solid #393941;border-radius:10px;background:#09090c;color:#f5f5f7;padding:0 12px;font:600 14px var(--sans);outline:none}.field input:focus,.backend-input:focus{border-color:#b77898;box-shadow:0 0 0 3px #e99bc41b}.action-result{min-height:22px;margin-top:14px;color:#92909a;font-size:11px;line-height:1.55}.action-result.good{color:var(--green)}.action-result.bad{color:#f0a0a7}
-.side-stack{display:flex;flex-direction:column;gap:18px}.connection-card,.safety-card{padding:21px}.connection-card h2,.safety-card h2{font:700 12px var(--display);letter-spacing:.1em;margin:0 0 8px}.card-copy{margin:0 0 17px;color:#9996a0;font-size:11px;line-height:1.65}.backend-label{display:block;font:600 9px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#9996a0;margin:0 0 7px}.backend-row{display:flex;gap:8px}.backend-input{min-width:0;flex:1;height:43px;border:1px solid #393941;border-radius:10px;background:#09090c;color:#f5f5f7;padding:0 11px;font:500 11px var(--sans);outline:none}.connect-btn{height:43px;border:0;border-radius:10px;padding:0 14px;background:var(--pink);color:#21131b;font:700 11px var(--sans);white-space:nowrap;cursor:pointer}.connect-btn:disabled{opacity:.45;cursor:not-allowed}.connection-status{font-size:10px;line-height:1.6;color:#92909a;min-height:18px;margin-top:11px}.connection-status.good{color:var(--green)}.connection-status.bad{color:#f0a0a7}.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.status-item{padding:12px;border:1px solid #ffffff12;border-radius:11px;background:#ffffff03}.status-item span{display:block;color:#88858f;font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}.status-item strong{font:700 12px var(--display);color:#e7e4ea;overflow-wrap:anywhere}.safety-card{margin-top:auto;background:linear-gradient(145deg,#17151a,#100e11)}.safety-card p{margin:0;color:#a8a1aa;font-size:11px;line-height:1.7}.safety-card strong{color:#e6dce4}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 0}.step{border:1px solid #ffffff12;border-radius:13px;padding:14px;background:#ffffff03}.step b{display:block;color:var(--pink);font:700 9px var(--sans);letter-spacing:.13em;margin-bottom:6px}.step span{display:block;color:#aaa6b0;font-size:10px;line-height:1.6}
-.footer{max-width:var(--max);margin:70px auto 0;padding:22px 28px 30px;border-top:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center;color:#777780;font-size:9px;letter-spacing:.12em}.footer .brand{color:#f0edf1}
-@media(max-width:760px){.nav{padding:0 18px}.nav-links{gap:16px}.nav-links a:nth-child(2),.nav-links a:nth-child(3){display:none}main{padding:38px 18px 0}.page-head{align-items:flex-start;flex-direction:column;margin-bottom:20px;gap:15px}.layout{grid-template-columns:1fr}.side-stack{display:grid;grid-template-columns:1fr 1fr}.safety-card{margin-top:0}.footer{padding-left:18px;padding-right:18px}}
-@media(max-width:520px){.nav-wrap{height:60px}.brand{font-size:13px}.nav-links{gap:12px;font-size:11px}.nav-cta{font-size:10px;padding:8px 11px}.page-head h1{font-size:42px}.control-card{padding:17px}.dpad{gap:9px;max-width:340px}.pad-btn{border-radius:14px}.side-stack{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.footer{margin-top:45px;gap:14px;flex-wrap:wrap}}
-@media(orientation:landscape) and (max-height:620px) and (max-width:950px){.nav-wrap{height:52px}.nav{padding:0 18px}.nav-links a:nth-child(2),.nav-links a:nth-child(3){display:none}main{padding:16px 18px 0}.page-head{align-items:center;flex-direction:row;margin-bottom:14px;gap:12px}.page-head h1{font-size:clamp(27px,5vh,39px);margin:7px 0 5px}.page-head p{font-size:10px;line-height:1.45;max-width:480px}.network-chip{font-size:8px;padding:7px 9px}.layout{grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:12px}.control-card{padding:13px 16px}.card-head{margin-bottom:10px}.dpad{width:min(100%,290px);gap:7px}.pad-btn{aspect-ratio:1.45;border-radius:11px}.pad-btn .arrow{font-size:clamp(24px,6vh,34px)}.pad-btn .caption{font-size:8px}.adjustments{padding-top:10px;margin-top:5px}.adjustments h3{margin-bottom:7px}.field input{height:35px}.connection-card,.safety-card{padding:13px}.connection-card h2,.safety-card h2{margin-bottom:5px}.card-copy{font-size:9px;margin-bottom:8px}.backend-input,.connect-btn{height:35px}.connection-status{margin-top:6px;font-size:9px}.status-grid{margin-top:8px;gap:6px}.status-item{padding:7px}.status-item strong{font-size:10px}.steps,.footer{display:none}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{color-scheme:dark;--bg:#09090d;--panel:#15141b;--line:#38313d;--pink:#f3a9cb;--text:#f7f2f6;--muted:#aaa2ae;--green:#83ddb1;--red:#ff929e;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#4a2e43 0,#17151d 42%,var(--bg) 80%);color:var(--text);display:grid;place-items:center;padding:22px}
+main{width:min(100%,510px)}.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:0 auto 20px;color:var(--pink);font-weight:850;letter-spacing:.22em;font-size:16px}.mark{width:42px;height:42px;border-radius:14px;border:1px solid #f3a9cb77;background:#f3a9cb19;display:grid;place-items:center;font-size:22px}
+.card{padding:25px;border-radius:23px;border:1px solid var(--line);background:#15141bee;box-shadow:0 20px 65px #0005}h1{font-size:29px;line-height:1.1;text-align:center;letter-spacing:-.04em;margin:0 0 10px}h1 span{color:var(--pink)}.intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.7;margin:0 auto 22px;max-width:390px}
+label{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em;font-weight:700;margin:0 0 8px}.inputrow{display:flex;gap:9px}input{min-width:0;flex:1;height:48px;border:1px solid #514653;border-radius:12px;padding:0 13px;background:#0c0b10;color:#fff;font:600 16px system-ui;outline:none}input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f3a9cb20}button{width:100%;margin-top:12px;height:49px;border:0;border-radius:12px;background:linear-gradient(105deg,#f3a9cb,#e58eba);color:#25141f;font-weight:800;letter-spacing:.04em;font-size:13px;cursor:pointer}button:active{transform:translateY(1px)}.hint{min-height:20px;color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0;overflow-wrap:anywhere}.hint.bad{color:var(--red)}.hint.good{color:var(--green)}.steps{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.step{padding:12px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff05}.step b{display:block;color:var(--pink);font-size:9px;letter-spacing:.13em;margin-bottom:5px}.step span{display:block;color:#b7afba;font-size:11px;line-height:1.55}.foot{text-align:center;color:#79727e;font-size:10px;margin:16px 0 0;line-height:1.6}.foot strong{color:#c9c0ca}
+@media(max-width:390px){body{padding:14px}.card{padding:19px;border-radius:19px}h1{font-size:26px}.steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-<header class="nav-wrap"><nav class="nav" aria-label="Navigasi utama">
-<a class="brand" href="./" aria-label="ALUKA home"><span class="brand-mark"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="13" fill="currentColor" opacity=".13"/><rect x="10" y="10" width="28" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15" y="17" width="6" height="12" rx="3" fill="currentColor"/><rect x="27" y="17" width="6" height="12" rx="3" fill="currentColor"/><path d="M19 33h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>ALUKA</a>
-<div class="nav-links"><a href="./#installer">Installer</a><a href="./#how-it-works">Cara kerja</a><a class="active" href="./remote.html" aria-current="page">Remote Control</a></div>
-<a class="nav-cta" href="./">Kembali ke Home <span>↗</span></a>
-</nav></header>
 <main>
-<section class="page-head"><div><div class="eyebrow">ALUKA CONTROL CENTER / LOCAL NETWORK</div><h1>Take the wheel.<br><span>Move with Aluka.</span></h1><p>Remote control resmi untuk menggerakkan Aluka dari HP atau laptop. Hubungkan backend lokal, lalu kendalikan gerakan dengan satu sentuhan.</p></div><div class="network-chip"><span class="dot" id="network-dot"></span><span id="network-label">BACKEND NOT CONNECTED</span></div></section>
-<div class="layout">
-<section class="card control-card"><div class="card-head"><h2>MOVEMENT CONTROL</h2><span class="micro-label">XIAO ESP32-S3</span></div>
-<div class="dpad-wrap"><div class="dpad" role="group" aria-label="Kontrol arah Aluka">
-<button class="pad-btn empty" aria-hidden="true" tabindex="-1"></button>
-<button class="pad-btn" data-action="FORWARD" aria-label="Maju"><span class="arrow">↑</span><span class="caption">MAJU</span></button>
-<button class="pad-btn empty" aria-hidden="true" tabindex="-1"></button>
-<button class="pad-btn" data-action="TURN_LEFT" aria-label="Belok kiri"><span class="arrow">←</span><span class="caption">KIRI</span></button>
-<button class="pad-btn center-stop" data-action="STOP" aria-label="Berhenti"><span class="arrow">■</span><span class="caption">STOP</span></button>
-<button class="pad-btn" data-action="TURN_RIGHT" aria-label="Belok kanan"><span class="arrow">→</span><span class="caption">KANAN</span></button>
-<button class="pad-btn empty" aria-hidden="true" tabindex="-1"></button>
-<button class="pad-btn" data-action="BACKWARD" aria-label="Mundur"><span class="arrow">↓</span><span class="caption">MUNDUR</span></button>
-<button class="pad-btn empty" aria-hidden="true" tabindex="-1"></button>
-</div></div>
-<div class="adjustments"><h3>MOVEMENT DISTANCE &amp; ANGLE</h3><div class="field-grid">
-<div class="field"><label for="distance">MAJU / MUNDUR · CM</label><input id="distance" type="number" min="1" max="100" step="1" value="10" inputmode="numeric"></div>
-<div class="field"><label for="angle">BELOK · DERAJAT</label><input id="angle" type="number" min="1" max="180" step="1" value="30" inputmode="numeric"></div>
-</div><div class="action-result" id="action-result" role="status" aria-live="polite">Hubungkan backend terlebih dahulu untuk mengaktifkan tombol.</div></div></section>
-<aside class="side-stack">
-<section class="card connection-card"><h2>LOCAL CONNECTION</h2><p class="card-copy">Masukkan alamat IPv4 laptop yang menjalankan backend Aluka. HP dan laptop harus berada di Wi-Fi yang sama.</p>
-<label class="backend-label" for="backend-url">BACKEND ADDRESS</label><div class="backend-row"><input class="backend-input" id="backend-url" type="text" inputmode="url" placeholder="http://192.168.1.8:8000" autocomplete="url" spellcheck="false"><button class="connect-btn" id="connect-button" type="button">CONNECT</button></div>
-<div class="connection-status" id="connection-status" role="status" aria-live="polite">Alamat backend belum disimpan di perangkat ini.</div>
-<div class="status-grid"><div class="status-item"><span>ROBOT</span><strong id="robot-state">—</strong></div><div class="status-item"><span>MOTOR</span><strong id="motor-state">—</strong></div><div class="status-item"><span>LAST COMMAND</span><strong id="last-command">—</strong></div><div class="status-item"><span>DEVICE IP</span><strong id="device-ip">—</strong></div></div>
+<div class="brand"><span class="mark">A</span><span>ALUKA</span></div>
+<section class="card">
+<h1>REMOTE <span>CONTROL</span></h1>
+<p class="intro">Masukkan IP laptop yang menjalankan backend Aluka. Halaman ini akan membuka panel kendali lokal langsung di perangkat yang sama.</p>
+<label for="backendIp">IP LAPTOP / BACKEND</label>
+<div class="inputrow"><input id="backendIp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.8" aria-label="IP laptop backend"></div>
+<button id="openButton" type="button">BUKA REMOTE CONTROL</button>
+<p id="message" class="hint" role="status" aria-live="polite">Pastikan iPhone dan laptop berada di jaringan Wi-Fi yang sama.</p>
+<div class="steps">
+<div class="step"><b>01 / WIFI</b><span>Sambungkan iPhone ke Wi-Fi yang sama dengan laptop Aluka.</span></div>
+<div class="step"><b>02 / ALAMAT</b><span>IP terakhir laptop yang terkonfirmasi adalah <strong>192.168.1.8</strong>.</span></div>
+</div>
 </section>
-<section class="card safety-card"><h2>SAFETY FIRST</h2><p>Uji pertama dengan roda terangkat dari lantai. Gerakan dihitung berdasarkan waktu, jadi jarak dan sudut hanya estimasi. Pastikan area sekitar robot kosong dan tekan <strong>STOP</strong> untuk menghentikan motor.</p></section>
-</aside></div>
-<section class="steps" aria-label="Cara menghubungkan">
-<div class="step"><b>01 / FIND YOUR IP</b><span>Di laptop, buka Command Prompt dan jalankan <strong>ipconfig</strong>. Gunakan IPv4 dari adapter Wi-Fi.</span></div>
-<div class="step"><b>02 / CONNECT</b><span>Masukkan <strong>http://IP-LAPTOP:8000</strong>, lalu tekan CONNECT. Izinkan Local Network Access jika browser meminta.</span></div>
-<div class="step"><b>03 / CONTROL</b><span>Setelah status robot online, tombol arah akan aktif. Satu sentuhan menjalankan satu gerakan terukur.</span></div>
-</section></main>
-<footer class="footer"><a class="brand" href="./"><span class="brand-mark"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="13" fill="currentColor" opacity=".13"/><rect x="10" y="10" width="28" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15" y="17" width="6" height="12" rx="3" fill="currentColor"/><rect x="27" y="17" width="6" height="12" rx="3" fill="currentColor"/></svg></span>ALUKA</a><span>MADE WITH CURIOSITY.</span><span>© 2026 ALUKA AI</span></footer>
+<p class="foot">Launcher ini tidak mengirim API lintas HTTPS. Tombol akan membuka <strong>http://IP-LAPTOP:8000/control</strong> secara langsung di Safari.</p>
+</main>
 <script>
 (() => {
 "use strict";
-const $ = id => document.getElementById(id);
-const STORAGE_KEY = "aluka_remote_backend_v1";
-const connectButton = $("connect-button");
-const actionButtons = [...document.querySelectorAll("[data-action]")];
-let backendBase = "";
-let connected = false;
-let commandPending = false;
-let pollTimer = null;
-function setConnection(ok, message) {
- connected = ok;
- $("network-dot").classList.toggle("on", ok);
- $("network-label").textContent = ok ? "LOCAL BACKEND CONNECTED" : "BACKEND NOT CONNECTED";
- $("connection-status").textContent = message;
- $("connection-status").className = "connection-status" + (ok ? " good" : " bad");
- actionButtons.forEach(button => button.disabled = !ok || (commandPending && button.dataset.action !== "STOP"));
+const input = document.getElementById("backendIp");
+const button = document.getElementById("openButton");
+const message = document.getElementById("message");
+const storageKey = "aluka_backend_ip_launcher_v1";
+const saved = localStorage.getItem(storageKey);
+if (saved) input.value = saved;
+function resolveAddress(rawValue) {
+  let value = String(rawValue || "").trim();
+  value = value.replace(/^https?:\/\//i, "").replace(/\/.*$/, "").trim();
+  if (!value) throw new Error("Masukkan IP laptop terlebih dahulu.");
+  const parts = value.split(".");
+  if (parts.length !== 4 || parts.some(part => !/^\d{1,3}$/.test(part) || Number(part) > 255)) {
+    throw new Error("Format IP tidak valid. Contoh: 192.168.1.8");
+  }
+  return parts.map(part => String(Number(part))).join(".");
 }
-function setMessage(message, kind = "") {
- $("action-result").textContent = message;
- $("action-result").className = "action-result" + (kind ? " " + kind : "");
-}
-function normaliseBase(value) {
- // Parser manual agar alamat IP lokal konsisten di browser HP.
- let raw = Array.from(String(value || "")).filter((ch) => {
-   const code = ch.codePointAt(0);
-   return code !== 0x200B && code !== 0x200C && code !== 0x200D &&
-          code !== 0xFEFF && code !== 0x00A0;
- }).join("").trim();
-
- // Buang tanda kutip atau backtick jika ikut tersalin di tepi kolom.
- const wrappers = ['"', "'", String.fromCharCode(96)];
- while (raw.length && wrappers.includes(raw[0])) raw = raw.slice(1).trimStart();
- while (raw.length && wrappers.includes(raw[raw.length - 1])) raw = raw.slice(0, -1).trimEnd();
- if (!raw) throw new Error("Masukkan alamat backend laptop terlebih dahulu.");
-
- let scheme = "http";
- const lower = raw.toLowerCase();
- if (lower.startsWith("http://")) {
-   raw = raw.slice(7);
- } else if (lower.startsWith("https://")) {
-   scheme = "https";
-   raw = raw.slice(8);
- } else if (raw.includes("://")) {
-   throw new Error("Gunakan http:// atau https:// untuk alamat backend.");
- }
-
- while (raw.endsWith("/")) raw = raw.slice(0, -1);
- if (raw.includes("/") || raw.includes("?") || raw.includes("#") || raw.includes("@")) {
-   throw new Error("Isi hanya alamat IP dan port, tanpa path tambahan.");
- }
-
- const colon = raw.lastIndexOf(":");
- if (colon < 1 || colon === raw.length - 1) {
-   throw new Error("Tambahkan port backend. Contoh: http://192.168.1.8:8000");
- }
- const host = raw.slice(0, colon);
- const portText = raw.slice(colon + 1);
- const isDigits = (text) => text.length > 0 && Array.from(text).every((ch) => ch >= "0" && ch <= "9");
- if (!isDigits(portText)) throw new Error("Port harus berupa angka.");
- const port = Number(portText);
- if (!Number.isInteger(port) || port < 1 || port > 65535) {
-   throw new Error("Nomor port harus antara 1 sampai 65535.");
- }
-
- const octets = host.split(".");
- if (octets.length !== 4 || octets.some((part) => !isDigits(part) || Number(part) > 255)) {
-   throw new Error("Alamat IPv4 tidak valid. Contoh: 192.168.1.8");
- }
- return scheme + "://" + octets.map((part) => String(Number(part))).join(".") + ":" + String(port);
-}
-async function api(path, options = {}) {
- const response = await fetch(backendBase + path, {
-  mode:"cors", cache:"no-store", ...options, targetAddressSpace:"local"
- });
- const data = await response.json().catch(() => ({}));
- if (!response.ok) throw new Error(data.detail || `Backend merespons HTTP ${response.status}.`);
- return data;
-}
-async function connectBackend() {
- let candidate;
- try { candidate = normaliseBase($("backend-url").value); }
- catch (error) { setConnection(false,error.message); return; }
- connectButton.disabled = true; connectButton.textContent = "CHECKING…";
- setConnection(false,"Meminta koneksi ke backend lokal…"); backendBase = candidate;
- try {
-  const data = await api("/");
-  if (String(data.backend || "").toUpperCase() !== "ONLINE") throw new Error("Alamat merespons, tetapi bukan backend Aluka yang dikenali.");
-  localStorage.setItem(STORAGE_KEY,candidate);
-  setConnection(true,"Backend terhubung. Alamat disimpan di browser ini.");
-  await refreshStatus();
-  if (pollTimer) clearInterval(pollTimer);
-  pollTimer = setInterval(refreshStatus,3000);
-  setMessage("Remote siap. Pilih arah gerakan Aluka.","good");
- } catch (error) {
-  setConnection(false,`${error.message} Periksa IP laptop, port 8000, izin jaringan lokal, dan CORS.`);
-  $("robot-state").textContent = "OFFLINE"; backendBase = "";
-  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
- } finally { connectButton.disabled = false; connectButton.textContent = "CONNECT"; }
-}
-async function refreshStatus() {
- if (!connected || !backendBase) return;
- try {
-  const result = await api("/status"); const device = result.device_status || {};
-  $("robot-state").textContent = device.status || "ONLINE";
-  $("motor-state").textContent = device.motor_state || "UNKNOWN";
-  $("last-command").textContent = device.last_command || "—";
-  $("device-ip").textContent = device.ip || "—";
- } catch (error) {
-  setConnection(false,`${error.message} Koneksi ke backend terputus.`);
-  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
- }
-}
-async function sendCommand(action) {
- if (!connected || !backendBase) { setMessage("Hubungkan backend terlebih dahulu.","bad"); return; }
- if (commandPending && action !== "STOP") return;
- const payload = {action};
- if (action === "FORWARD" || action === "BACKWARD") {
-  const value = Number($("distance").value);
-  if (!Number.isFinite(value) || value < 1 || value > 100) { setMessage("Jarak harus di antara 1 sampai 100 cm.","bad"); return; }
-  payload.value = value; payload.unit = "cm";
- } else if (action === "TURN_LEFT" || action === "TURN_RIGHT") {
-  const value = Number($("angle").value);
-  if (!Number.isFinite(value) || value < 1 || value > 180) { setMessage("Sudut harus di antara 1 sampai 180 derajat.","bad"); return; }
-  payload.value = value; payload.unit = "degree";
- }
- commandPending = action !== "STOP";
- actionButtons.forEach(button => button.disabled = !connected || (commandPending && button.dataset.action !== "STOP"));
- setMessage(action === "STOP" ? "Mengirim perintah STOP…" : `Mengirim perintah ${action}…`);
- try {
-  await api("/manual-control",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-  setMessage(action === "STOP" ? "Perintah berhenti diterima XIAO." : `Perintah ${action} diterima XIAO.`,"good");
-  $("last-command").textContent = action; await refreshStatus();
- } catch (error) { setMessage(`${error.message} Periksa koneksi backend dan robot.`,"bad"); }
- finally { commandPending = false; actionButtons.forEach(button => button.disabled = !connected); }
-}
-connectButton.addEventListener("click",connectBackend);
-$("backend-url").addEventListener("keydown",event => { if (event.key === "Enter") connectBackend(); });
-actionButtons.forEach(button => button.addEventListener("click",() => sendCommand(button.dataset.action)));
-const saved = localStorage.getItem(STORAGE_KEY);
-if (saved) $("backend-url").value = saved;
-setConnection(false,saved ? "Alamat backend ditemukan. Tekan CONNECT untuk menghubungkan." : "Masukkan alamat backend laptop untuk memulai.");
+button.addEventListener("click", () => {
+  try {
+    const ip = resolveAddress(input.value);
+    localStorage.setItem(storageKey, ip);
+    const destination = "http://" + ip + ":8000/control";
+    message.className = "hint good";
+    message.textContent = "Membuka panel lokal: " + destination;
+    window.location.assign(destination);
+  } catch (error) {
+    message.className = "hint bad";
+    message.textContent = error.message;
+  }
+});
+input.addEventListener("keydown", event => { if (event.key === "Enter") button.click(); });
 })();
 </script>
 </body>
