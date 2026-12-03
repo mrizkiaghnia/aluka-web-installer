@@ -2,70 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090d">
-<meta name="description" content="ALUKA Remote Control launcher untuk membuka kendali lokal dari iPhone, iPad, atau laptop.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0;url=./#remote-control">
 <title>ALUKA — Remote Control</title>
-<style>
-:root{color-scheme:dark;--bg:#09090d;--panel:#15141b;--line:#38313d;--pink:#f3a9cb;--text:#f7f2f6;--muted:#aaa2ae;--green:#83ddb1;--red:#ff929e;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#4a2e43 0,#17151d 42%,var(--bg) 80%);color:var(--text);display:grid;place-items:center;padding:22px}
-main{width:min(100%,510px)}.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:0 auto 20px;color:var(--pink);font-weight:850;letter-spacing:.22em;font-size:16px}.mark{width:42px;height:42px;border-radius:14px;border:1px solid #f3a9cb77;background:#f3a9cb19;display:grid;place-items:center;font-size:22px}
-.card{padding:25px;border-radius:23px;border:1px solid var(--line);background:#15141bee;box-shadow:0 20px 65px #0005}h1{font-size:29px;line-height:1.1;text-align:center;letter-spacing:-.04em;margin:0 0 10px}h1 span{color:var(--pink)}.intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.7;margin:0 auto 22px;max-width:390px}
-label{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em;font-weight:700;margin:0 0 8px}.inputrow{display:flex;gap:9px}input{min-width:0;flex:1;height:48px;border:1px solid #514653;border-radius:12px;padding:0 13px;background:#0c0b10;color:#fff;font:600 16px system-ui;outline:none}input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f3a9cb20}button{width:100%;margin-top:12px;height:49px;border:0;border-radius:12px;background:linear-gradient(105deg,#f3a9cb,#e58eba);color:#25141f;font-weight:800;letter-spacing:.04em;font-size:13px;cursor:pointer}button:active{transform:translateY(1px)}.hint{min-height:20px;color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0;overflow-wrap:anywhere}.hint.bad{color:var(--red)}.hint.good{color:var(--green)}.steps{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.step{padding:12px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff05}.step b{display:block;color:var(--pink);font-size:9px;letter-spacing:.13em;margin-bottom:5px}.step span{display:block;color:#b7afba;font-size:11px;line-height:1.55}.foot{text-align:center;color:#79727e;font-size:10px;margin:16px 0 0;line-height:1.6}.foot strong{color:#c9c0ca}
-@media(max-width:390px){body{padding:14px}.card{padding:19px;border-radius:19px}h1{font-size:26px}.steps{grid-template-columns:1fr}}
-</style>
+<link rel="canonical" href="./#remote-control">
+<script>window.location.replace("./#remote-control");</script>
 </head>
 <body>
-<main>
-<div class="brand"><span class="mark">A</span><span>ALUKA</span></div>
-<section class="card">
-<h1>REMOTE <span>CONTROL</span></h1>
-<p class="intro">Masukkan IP laptop yang menjalankan backend Aluka. Halaman ini akan membuka panel kendali lokal langsung di perangkat yang sama.</p>
-<label for="backendIp">IP LAPTOP / BACKEND</label>
-<div class="inputrow"><input id="backendIp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.8" aria-label="IP laptop backend"></div>
-<button id="openButton" type="button">BUKA REMOTE CONTROL</button>
-<p id="message" class="hint" role="status" aria-live="polite">Pastikan iPhone dan laptop berada di jaringan Wi-Fi yang sama.</p>
-<div class="steps">
-<div class="step"><b>01 / WIFI</b><span>Sambungkan iPhone ke Wi-Fi yang sama dengan laptop Aluka.</span></div>
-<div class="step"><b>02 / ALAMAT</b><span>IP terakhir laptop yang terkonfirmasi adalah <strong>192.168.1.8</strong>.</span></div>
-</div>
-</section>
-<p class="foot">Launcher ini tidak mengirim API lintas HTTPS. Tombol akan membuka <strong>http://IP-LAPTOP:8000/control</strong> secara langsung di Safari.</p>
-</main>
-<script>
-(() => {
-"use strict";
-const input = document.getElementById("backendIp");
-const button = document.getElementById("openButton");
-const message = document.getElementById("message");
-const storageKey = "aluka_backend_ip_launcher_v1";
-const saved = localStorage.getItem(storageKey);
-if (saved) input.value = saved;
-function resolveAddress(rawValue) {
-  let value = String(rawValue || "").trim();
-  value = value.replace(/^https?:\/\//i, "").replace(/\/.*$/, "").trim();
-  if (!value) throw new Error("Masukkan IP laptop terlebih dahulu.");
-  const parts = value.split(".");
-  if (parts.length !== 4 || parts.some(part => !/^\d{1,3}$/.test(part) || Number(part) > 255)) {
-    throw new Error("Format IP tidak valid. Contoh: 192.168.1.8");
-  }
-  return parts.map(part => String(Number(part))).join(".");
-}
-button.addEventListener("click", () => {
-  try {
-    const ip = resolveAddress(input.value);
-    localStorage.setItem(storageKey, ip);
-    const destination = "http://" + ip + ":8000/control";
-    message.className = "hint good";
-    message.textContent = "Membuka panel lokal: " + destination;
-    window.location.assign(destination);
-  } catch (error) {
-    message.className = "hint bad";
-    message.textContent = error.message;
-  }
-});
-input.addEventListener("keydown", event => { if (event.key === "Enter") button.click(); });
-})();
-</script>
+<p>Mengalihkan ke halaman utama ALUKA… <a href="./#remote-control">Buka Remote Control</a></p>
 </body>
 </html>
