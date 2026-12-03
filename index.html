@@ -69,27 +69,22 @@
 .network-config-status.ready{color:#9fe0bf}
 .network-config-status.error{color:#f0a0a7}
 .network-config-status.warn{color:#edc88f}
-.network-config-footnote{margin:15px 0 0;padding-top:13px;border-top:1px solid #ffffff10;color:#777780;font:9px/1.65 var(--sans)}
+.network-field-help{display:block;color:#9a98a2;font-size:11px;margin-top:5px}.network-config-footnote{margin:15px 0 0;padding-top:13px;border-top:1px solid #ffffff10;color:#777780;font:9px/1.65 var(--sans)}
 @media(max-width:540px){.network-config-card{padding:18px 15px 16px;margin:17px auto}.network-config-head{align-items:flex-start;gap:10px}.network-field-grid{grid-template-columns:1fr;gap:12px}.network-port-field{max-width:none}.network-config-actions{align-items:stretch;flex-direction:column;gap:10px}.network-config-actions .button{width:100%;white-space:normal}.network-config-status{min-height:18px}}
 
-  
-/* Integrated ALUKA remote launcher */
-.remote-control-section{scroll-margin-top:86px}
-.remote-launcher-panel{max-width:850px;margin:0 auto}
-.remote-launcher-copy{max-width:650px;margin:0 auto 20px;color:#a5a0aa;font:12px/1.75 var(--sans);text-align:center}
-.remote-connect-form{max-width:650px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
-.remote-ip-label{display:block;min-width:0}
-.remote-ip-label>span{display:block;margin:0 0 8px 2px;font:600 10px var(--sans);letter-spacing:.12em;color:#92929d;text-transform:uppercase}
-.remote-ip-input{width:100%;height:48px;padding:0 14px;border:1px solid #514653;border-radius:11px;background:#09090c;color:#fff;font:600 15px var(--sans);outline:none}
-.remote-ip-input:focus{border-color:#b77898;box-shadow:0 0 0 3px #e99bc41b}
-.remote-connect-button{height:48px;white-space:nowrap}
-.remote-connect-status{min-height:20px;max-width:650px;margin:13px auto 0;color:#a4a0a9;font:11px/1.65 var(--sans);overflow-wrap:anywhere}
-.remote-connect-status.good{color:#9fe0bf}
-.remote-connect-status.bad{color:#f0a0a7}
-.remote-connect-hint{max-width:650px;margin:14px auto 0;padding-top:13px;border-top:1px solid #ffffff10;color:#777780;font:10px/1.7 var(--sans)}
-@media(max-width:540px){.remote-control-section{padding-top:85px}.remote-connect-form{grid-template-columns:1fr;gap:10px}.remote-connect-button{width:100%}.remote-launcher-copy{text-align:left;font-size:11px}}
-
   </style>
+
+
+
+<style>
+.remote-launch-card{max-width:860px;margin:0 auto;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;border:1px solid #3b3440;border-radius:18px;background:linear-gradient(135deg,#19151d,#0c0c10);box-shadow:0 18px 55px #0003}
+.remote-launch-copy h3{margin:0 0 9px;color:#f6f0f6;font:700 clamp(19px,2.5vw,25px)/1.2 var(--display,var(--sans));letter-spacing:-.03em}
+.remote-launch-copy p{max-width:540px;margin:0;color:#aaa3af;font:12px/1.8 var(--sans)}
+.remote-launch-meta{display:flex;align-items:center;gap:8px;margin-top:18px;color:#a9a0ac;font:700 9px var(--sans);letter-spacing:.13em}
+.remote-launch-dot{width:7px;height:7px;border-radius:50%;background:#8bdbb5;box-shadow:0 0 12px #8bdbb577}
+.remote-open-button{min-height:58px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;text-decoration:none;font-weight:800;letter-spacing:.04em}
+@media(max-width:650px){.remote-launch-card{grid-template-columns:1fr;gap:20px;padding:20px 17px}.remote-open-button{width:100%;min-height:60px;white-space:normal}.remote-launch-meta{font-size:8px}}
+</style>
 
 </head>
 <body>
@@ -100,14 +95,14 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="13" fill="currentColor" opacity=".13"/><rect x="10" y="10" width="28" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15" y="17" width="6" height="12" rx="3" fill="currentColor"/><rect x="27" y="17" width="6" height="12" rx="3" fill="currentColor"/><path d="M19 33h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         <span>ALUKA</span>
       </a>
-      <div class="nav-links"><a href="#installer">Installer</a><a href="#how-it-works">Cara kerja</a><a href="#compatibility">Kompatibilitas</a><a href="#remote-control">Remote Control</a></div>
+      <div class="nav-links"><a href="#installer">Installer</a><a href="#remote-control">Remote Control</a><a href="#how-it-works">Cara kerja</a><a href="#compatibility">Kompatibilitas</a></div>
       <a class="nav-cta" href="#remote-control">Remote <span>↗</span></a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-kicker"><span class="live-dot"></span> ALUKA WEB INSTALLER <span class="kicker-divider">/</span> VERSION 0.5.8</div>
+      <div class="hero-kicker"><span class="live-dot"></span> ALUKA WEB INSTALLER <span class="kicker-divider">/</span> VERSION 0.5.7</div>
       <h1>Meet your robot.<br><span>Bring it to life.</span></h1>
       <p class="hero-copy">Satu langkah lebih dekat dengan Aluka. Pasang firmware langsung dari browser — tanpa terminal, tanpa aplikasi tambahan.</p>
       <div class="hero-actions"><a class="button button-primary" href="#installer">Install Aluka <span>↗</span></a><a class="text-link" href="#how-it-works">Pelajari caranya <span>↓</span></a></div>
@@ -131,7 +126,7 @@
       <div class="section-overline">01 — THE INSTALLER</div>
       <div class="installer-intro"><div><h2>Let’s get Aluka<br><span>up and running.</span></h2></div><p>Hubungkan XIAO ESP32-S3 ke komputer. Kami akan memandu proses instalasi dari awal sampai selesai.</p></div>
       <div class="installer-panel">
-        <div class="panel-top"><div class="panel-title"><span class="panel-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0-12L8 7m4-4 4 4M12 15l-5 6m5-6 5 6M7 21v-4m10 4v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>ALUKA Firmware</strong><small>USB INSTALLATION · ESP32-S3</small></div></div><span class="panel-version">WEB INSTALLER · V 0.5.8 AUTO</span></div>
+        <div class="panel-top"><div class="panel-title"><span class="panel-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0-12L8 7m4-4 4 4M12 15l-5 6m5-6 5 6M7 21v-4m10 4v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>ALUKA Firmware</strong><small>USB INSTALLATION · ESP32-S3</small></div></div><span class="panel-version">WEB INSTALLER · V 0.5.7 AUTO REMOTE</span></div>
         <div class="panel-body">
           <div class="connection-visual"><div class="connection-line"></div><div class="connection-node node-computer"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="17" rx="2.5"/><path d="M11 27h10m-5-5v5"/></svg></div><div class="connection-node node-board"><svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="4"/><rect x="11" y="11" width="10" height="10" rx="1"/><path d="M2 10h3m-3 6h3m-3 6h3m22-12h3m-3 6h3m-3 6h3"/></svg></div></div>
           <div class="panel-status"><span class="status-light" id="status-light"></span><span id="firmware-status">Memeriksa kesiapan installer…</span></div>
@@ -166,7 +161,7 @@
               </div>
               <span class="usb-state-pill" id="network-config-state">WAITING FOR USB</span>
             </div>
-            <p class="network-config-copy">PENTING: pilih Wi-Fi yang SAMA dengan laptop tempat backend Aluka berjalan. Kalau laptop memakai hotspot HP, pilih SSID hotspot itu juga. IP backend akan ditemukan otomatis; jaringan Guest / Client Isolation bisa memblokir koneksi antarperangkat. Konfigurasi dikirim langsung ke XIAO melalui USB.</p>
+            <p class="network-config-copy">Masukkan jaringan Wi-Fi yang akan dipakai Aluka. Alamat backend laptop akan ditemukan otomatis selama laptop dan Aluka berada pada jaringan Wi-Fi yang sama. Konfigurasi dikirim langsung ke XIAO melalui kabel USB.</p>
             <form id="network-config-form" autocomplete="off">
               <div class="network-field-grid">
                 <label class="network-field"><span>Wi-Fi name (SSID)</span><input id="wifi-ssid" name="ssid" type="text" maxlength="32" placeholder="Nama Wi-Fi / hotspot" required autocomplete="off"></label>
@@ -179,7 +174,7 @@
                 <span class="network-config-status" id="network-config-status" role="status" aria-live="polite">Pilih port USB terlebih dahulu untuk mengaktifkan konfigurasi jaringan.</span>
               </div>
             </form>
-            <p class="network-config-footnote">SSID dan password dikirim melalui USB dan disimpan di memori XIAO. Website tidak menyimpan kredensial. Setelah tersambung, pastikan laptop dan Aluka berada di Wi-Fi/router yang sama. <a href="http://127.0.0.1:8765" target="_blank" rel="noopener noreferrer">Buka dashboard koneksi lokal ↗</a></p>
+            <p class="network-config-footnote">SSID dan password dikirim melalui USB serial dan disimpan di memori NVS XIAO. Website tidak menyimpan kredensial tersebut.</p>
           </section>
           <div class="install-main"><div class="install-main-copy"><h3 id="action-title">Everything starts here.</h3><p id="action-description">Sambungkan XIAO ESP32-S3 menggunakan kabel USB-C data untuk memulai.</p></div>
             <button type="button" id="install-button" class="button button-primary install-button" disabled>Install firmware <span>↗</span></button>
@@ -191,8 +186,36 @@
       <p class="installer-caption">Pilih port USB lebih dulu. Jangan lepaskan kabel sampai proses flash selesai.</p>
     </section>
 
+    <section class="installer-section remote-control-section" id="remote-control">
+      <div class="section-overline">02 — REMOTE CONTROL</div>
+      <div class="installer-intro">
+        <div><h2>Control Angsa<br><span>from your phone.</span></h2></div>
+        <p>Buka halaman kendali khusus dari website utama ini. Gunakan HP dalam posisi landscape untuk melihat seluruh tombol gerak dengan ukuran besar. Laptop dan robot harus terhubung ke Wi-Fi yang sama.</p>
+      </div>
+      <div class="installer-panel remote-panel">
+        <div class="panel-top">
+          <div class="panel-title">
+            <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7.5A11 11 0 0 1 19 7.5M8 10.5a7 7 0 0 1 8 0M11 13.5a3 3 0 0 1 2 0M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><strong>ANGSA Remote Control</strong><small>LOCAL WI-FI · LANDSCAPE READY</small></div>
+          </div>
+          <span class="panel-version">CONTROL PAGE</span>
+        </div>
+        <div class="panel-body">
+          <div class="remote-launch-card">
+            <div class="remote-launch-copy">
+              <h3>One tap to drive.</h3>
+              <p>Tekan tombol di bawah untuk membuka halaman kendali Angsa. Halaman kendali terbuka terpisah agar tombol gerak, status robot, dan pengaturan jarak mendapat ruang layar penuh.</p>
+              <div class="remote-launch-meta"><span class="remote-launch-dot"></span> LAPTOP + ANGSA + HP · SAME WI-FI</div>
+            </div>
+            <a class="button button-primary remote-open-button" data-remote-link href="http://angsa.local:8000/control">BUKA REMOTE CONTROL <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="installer-caption">Untuk kontrol paling nyaman, putar HP ke posisi landscape setelah halaman Remote Control terbuka.</p>
+    </section>
+
     <section class="steps-section" id="how-it-works">
-      <div class="section-overline">02 — HOW IT WORKS</div>
+      <div class="section-overline">03 — HOW IT WORKS</div>
       <div class="section-heading"><h2>Three steps.<br><span>One little robot.</span></h2><p>Dirancang supaya proses setup terasa sesederhana mungkin.</p></div>
       <div class="steps-grid">
         <article class="step-card"><div class="step-top"><span>01</span><svg viewBox="0 0 40 40"><rect x="8" y="9" width="24" height="18" rx="3"/><path d="M15 27v5m10-5v5m-5-18v10m-4-4 4 4 4-4"/></svg></div><h3>Plug it in.</h3><p>Hubungkan XIAO ESP32-S3 ke laptop dengan kabel USB-C yang mendukung transfer data.</p></article>
@@ -202,87 +225,30 @@
     </section>
 
     <section class="compat-section" id="compatibility">
-      <div class="compat-copy"><div class="section-overline">03 — GOOD TO KNOW</div><h2>Made for this<br><span>little powerhouse.</span></h2><p>Installer ini disiapkan khusus untuk Seeed Studio XIAO ESP32-S3 non-Sense dengan flash 8 MB.</p></div>
+      <div class="compat-copy"><div class="section-overline">04 — GOOD TO KNOW</div><h2>Made for this<br><span>little powerhouse.</span></h2><p>Installer ini disiapkan khusus untuk Seeed Studio XIAO ESP32-S3 non-Sense dengan flash 8 MB.</p></div>
       <div class="spec-panel"><div class="spec-row"><span>BOARD</span><strong>Seeed XIAO ESP32-S3</strong></div><div class="spec-row"><span>CHIP</span><strong>ESP32-S3</strong></div><div class="spec-row"><span>FLASH</span><strong>8 MB</strong></div><div class="spec-row"><span>CONNECTION</span><strong>USB-C · Web Serial</strong></div><div class="spec-row"><span>BROWSER</span><strong>Chrome / Microsoft Edge</strong></div></div>
-    </section>
-
-
-    <section class="installer-section remote-control-section" id="remote-control">
-      <div class="section-overline">04 — REMOTE CONTROL</div>
-      <div class="installer-intro">
-        <div><h2>Control Aluka<br><span>from one place.</span></h2></div>
-        <p>Installer firmware dan kendali robot sekarang berada dalam satu situs. Masukkan alamat IP laptop yang menjalankan backend Aluka untuk membuka panel kendali.</p>
-      </div>
-      <div class="installer-panel remote-launcher-panel">
-        <div class="panel-top">
-          <div class="panel-title">
-            <span class="panel-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6M5 6v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <div><strong>ALUKA Remote Control</strong><small>LOCAL WI-FI · BACKEND PORT 8000</small></div>
-          </div>
-          <span class="panel-version">PHONE · TABLET · LAPTOP</span>
-        </div>
-        <div class="panel-body">
-          <p class="remote-launcher-copy">Pastikan backend Aluka di laptop sedang berjalan dan HP terhubung ke jaringan Wi-Fi yang sama. Alamat IP dapat berubah saat laptop berpindah jaringan.</p>
-          <form class="remote-connect-form" id="remote-connect-form" autocomplete="off">
-            <label class="remote-ip-label" for="remote-backend-ip">
-              <span>IP laptop / backend</span>
-              <input class="remote-ip-input" id="remote-backend-ip" name="backend-ip" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.8" placeholder="Contoh: 192.168.1.8" required>
-            </label>
-            <button class="button button-primary remote-connect-button" type="submit">Buka Remote Control <span>↗</span></button>
-          </form>
-          <p class="remote-connect-status" id="remote-connect-status" role="status" aria-live="polite">IP terakhir yang digunakan: 192.168.1.8</p>
-          <p class="remote-connect-hint">Tips: lihat alamat IPv4 laptop melalui PowerShell dengan perintah <strong>ipconfig</strong>. Panel kendali dibuka langsung dari backend lokal, jadi tidak membutuhkan layanan cloud atau koneksi ChatGPT.</p>
-        </div>
-      </div>
     </section>
 
     <section class="safety-note"><div class="safety-symbol">i</div><div><strong>A quick note before you begin.</strong><p>Lepaskan baterai dan sumber daya eksternal robot selama proses flash. Setelah flash selesai, Wi-Fi yang sudah tersimpan tetap dipakai dan alamat backend laptop dicari otomatis.</p></div></section>
   </main>
 
   <footer class="footer"><a class="brand" href="./"><span class="brand-mark"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="13" fill="currentColor" opacity=".13"/><rect x="10" y="10" width="28" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15" y="17" width="6" height="12" rx="3" fill="currentColor"/><rect x="27" y="17" width="6" height="12" rx="3" fill="currentColor"/></svg></span><span>ALUKA</span></a><span>MADE WITH CURIOSITY.</span><span>© 2026 ALUKA AI</span></footer>
-
   <script>
-  (() => {
-    "use strict";
-    const form = document.getElementById("remote-connect-form");
-    const input = document.getElementById("remote-backend-ip");
-    const status = document.getElementById("remote-connect-status");
-    if (!form || !input || !status) return;
-
-    const storageKey = "aluka_backend_ip_launcher_v1";
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved) input.value = saved;
-    } catch (_) {}
-
-    function normalizeIPv4(raw) {
-      let value = String(raw || "").trim();
-      value = value.replace("https://", "").replace("http://", "").split("/")[0].replace(":8000", "").trim();
-      const parts = value.split(".");
-      if (parts.length !== 4 || parts.some(part => !(part.length >= 1 && part.length <= 3 && Number.isInteger(Number(part))) || Number(part) > 255)) {
-        throw new Error("Format IP tidak valid. Contoh: 192.168.1.8");
+    (() => {
+      const localBackend = location.port === '8000';
+      if (!localBackend) {
+        const installerScript = document.createElement('script');
+        installerScript.type = 'module';
+        installerScript.src = './assets/app.js';
+        document.body.appendChild(installerScript);
       }
-      return parts.map(part => String(Number(part))).join(".");
-    }
-
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      try {
-        const ip = normalizeIPv4(input.value);
-        try { localStorage.setItem(storageKey, ip); } catch (_) {}
-        const destination = "http://" + ip + ":8000/control";
-        status.className = "remote-connect-status good";
-        status.textContent = "Membuka panel lokal: " + destination;
-        window.location.assign(destination);
-      } catch (error) {
-        status.className = "remote-connect-status bad";
-        status.textContent = error.message || "IP backend tidak valid.";
-      }
-    });
-  })();
+      const controlUrl = localBackend
+        ? `${location.origin}/control`
+        : 'http://angsa.local:8000/control';
+      document.querySelectorAll('[data-remote-link]').forEach(link => {
+        link.href = controlUrl;
+      });
+    })();
   </script>
-  <script type="module" src="./assets/app.js?v=0.5.9"></script>
 </body>
 </html>
