@@ -91,23 +91,53 @@ function setMessage(message, kind = "") {
  $("action-result").className = "action-result" + (kind ? " " + kind : "");
 }
 function normaliseBase(value) {
- // Parsing manual agar input alamat lokal tetap kompatibel di browser HP.
- let raw = String(value || "").trim();
- raw = raw.replace(/[\\u200B-\\u200D\\uFEFF]/g, "").replace(/[\\u00A0]/g, "");
- raw = raw.replace(/^["'\\x60]+|["'\\x60]+$/g, "").trim();
+ // Parser manual agar alamat IP lokal konsisten di browser HP.
+ let raw = Array.from(String(value || "")).filter((ch) => {
+   const code = ch.codePointAt(0);
+   return code !== 0x200B && code !== 0x200C && code !== 0x200D &&
+          code !== 0xFEFF && code !== 0x00A0;
+ }).join("").trim();
+
+ // Buang tanda kutip atau backtick jika ikut tersalin di tepi kolom.
+ const wrappers = ['"', "'", String.fromCharCode(96)];
+ while (raw.length && wrappers.includes(raw[0])) raw = raw.slice(1).trimStart();
+ while (raw.length && wrappers.includes(raw[raw.length - 1])) raw = raw.slice(0, -1).trimEnd();
  if (!raw) throw new Error("Masukkan alamat backend laptop terlebih dahulu.");
- if (!/^https?:\\/\\//i.test(raw)) raw = "http://" + raw;
- raw = raw.replace(/\\/+$/, "");
- const match = raw.match(/^(https?):\\/\\/((?:[a-zA-Z0-9-]+\\.)*[a-zA-Z0-9-]+|(?:\\d{1,3}\\.){3}\\d{1,3})(?::(\\d{1,5}))?$/i);
- if (!match) throw new Error("Format alamat belum benar. Contoh: http://192.168.1.8:8000");
- if (match[3] && (Number(match[3]) < 1 || Number(match[3]) > 65535)) {
+
+ let scheme = "http";
+ const lower = raw.toLowerCase();
+ if (lower.startsWith("http://")) {
+   raw = raw.slice(7);
+ } else if (lower.startsWith("https://")) {
+   scheme = "https";
+   raw = raw.slice(8);
+ } else if (raw.includes("://")) {
+   throw new Error("Gunakan http:// atau https:// untuk alamat backend.");
+ }
+
+ while (raw.endsWith("/")) raw = raw.slice(0, -1);
+ if (raw.includes("/") || raw.includes("?") || raw.includes("#") || raw.includes("@")) {
+   throw new Error("Isi hanya alamat IP dan port, tanpa path tambahan.");
+ }
+
+ const colon = raw.lastIndexOf(":");
+ if (colon < 1 || colon === raw.length - 1) {
+   throw new Error("Tambahkan port backend. Contoh: http://192.168.1.8:8000");
+ }
+ const host = raw.slice(0, colon);
+ const portText = raw.slice(colon + 1);
+ const isDigits = (text) => text.length > 0 && Array.from(text).every((ch) => ch >= "0" && ch <= "9");
+ if (!isDigits(portText)) throw new Error("Port harus berupa angka.");
+ const port = Number(portText);
+ if (!Number.isInteger(port) || port < 1 || port > 65535) {
    throw new Error("Nomor port harus antara 1 sampai 65535.");
  }
- if (/^\\d/.test(match[2])) {
-   const octets = match[2].split(".").map(Number);
-   if (octets.some((part) => part < 0 || part > 255)) throw new Error("Alamat IPv4 tidak valid.");
+
+ const octets = host.split(".");
+ if (octets.length !== 4 || octets.some((part) => !isDigits(part) || Number(part) > 255)) {
+   throw new Error("Alamat IPv4 tidak valid. Contoh: 192.168.1.8");
  }
- return raw;
+ return scheme + "://" + octets.map((part) => String(Number(part))).join(".") + ":" + String(port);
 }
 async function api(path, options = {}) {
  const response = await fetch(backendBase + path, {
