@@ -1014,7 +1014,7 @@ section.hero .product-scene.companion-scene{width:min(100%,1020px)!important;max
     installerScript.src = './assets/app.js';
     document.body.appendChild(installerScript);
   }
-  const controlUrl = localBackend ? `${location.origin}/control` : 'http://angsa-robot.local:8000/control';
+  const controlUrl = localBackend ? `${location.origin}/control` : './remote.html';
   document.querySelectorAll('[data-remote-link]').forEach(link => {
     link.href = controlUrl;
   });
