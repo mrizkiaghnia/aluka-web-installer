@@ -3,38 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0b12">
-  <title>ANGSA — Menghubungkan Remote</title>
+  <meta name="theme-color" content="#f5f0e8">
+  <title>ANGSA — Hubungkan Remote</title>
   <style>
-    :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0b0b12;color:#f8f1f6}
+    :root{color-scheme:light;--ink:#344154;--muted:#7d8790;--line:#e6ded3;--paper:#faf8f3;--card:#fffefa;--gold:#d7a94d;--navy:#243c50}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 0,#4b2b42 0,#19151f 43%,#0b0b12 82%)}
-    main{width:min(100%,420px);text-align:center;padding:30px 24px;border:1px solid #514050;border-radius:24px;background:#17151fee;box-shadow:0 22px 70px #0007}
-    .logo{width:58px;height:58px;margin:0 auto 18px;border-radius:19px;display:grid;place-items:center;background:#f3a9cb20;border:1px solid #f3a9cb70;color:#f3a9cb;font-size:29px;font-weight:900}
-    h1{font-size:25px;letter-spacing:.12em;margin:0 0 9px;color:#f3a9cb}
-    p{font-size:13px;line-height:1.7;color:#bdb2c0;margin:0}
-    .state{display:flex;align-items:center;justify-content:center;gap:9px;margin:23px 0 8px;color:#f8e9f1;font-size:13px}
-    .spinner{width:17px;height:17px;border:2px solid #6d5968;border-top-color:#f3a9cb;border-radius:50%;animation:spin .8s linear infinite}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    a{display:inline-block;margin-top:17px;padding:12px 17px;border-radius:12px;background:#f3a9cb;color:#271823;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.04em}
-    .small{margin-top:15px;font-size:11px;color:#8e8491}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 0,#f2e8d8 0,#faf8f3 54%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+    main{width:min(100%,420px);padding:30px 25px 25px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 18px 50px #34415412}
+    .brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px}
+    .brand img{width:38px;height:38px;object-fit:contain}
+    .brand strong{font-size:15px;letter-spacing:.2em;font-weight:850}
+    h1{text-align:center;font-size:23px;line-height:1.25;margin:0 0 10px;color:var(--navy)}
+    .intro{text-align:center;font-size:13px;line-height:1.75;color:var(--muted);margin:0 0 25px}
+    label{display:block;font-size:10px;font-weight:850;letter-spacing:.13em;color:#8c887f;margin:0 0 8px}
+    input{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;font:700 16px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--navy);outline:none}
+    input:focus{border-color:#c5a66a;box-shadow:0 0 0 3px #d7a94d22}
+    button{width:100%;min-height:50px;margin-top:13px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:11px;font-weight:850;letter-spacing:.1em;cursor:pointer}
+    button:active{transform:translateY(1px)}
+    .note{margin:18px 0 0;padding:13px 14px;border-radius:12px;background:#f7f3eb;color:#78818a;font-size:11px;line-height:1.7}
+    .note strong{color:var(--navy)}
+    .error{min-height:18px;margin:10px 0 0;color:#b44e45;font-size:11px}
+    footer{text-align:center;margin-top:22px;color:#aaa49a;font-size:9px;letter-spacing:.12em}
   </style>
 </head>
 <body>
   <main>
-    <div class="logo">A</div>
-    <h1>ANGSA</h1>
-    <p>Remote Control sedang menemukan backend ANGSA otomatis melalui Wi-Fi lokal.</p>
-    <div class="state"><span class="spinner" aria-hidden="true"></span><span>Membuka panel kendali…</span></div>
-    <p class="small">Pastikan laptop dan iPhone memakai Wi-Fi yang sama, backend berjalan, dan Local Network diizinkan saat Safari memintanya.</p>
-    <a id="open" href="http://angsa-robot.local:8000/control">BUKA REMOTE CONTROL</a>
+    <div class="brand">
+      <img alt="Logo ANGSA" src="data:image/webp;base64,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"} />
+      <strong>ANGSA</strong>
+    </div>
+    <h1>Hubungkan Remote Control</h1>
+    <p class="intro">Masukkan alamat IP laptop yang menjalankan backend ANGSA. HP dan laptop harus terhubung ke Wi-Fi yang sama.</p>
+    <form id="remoteForm">
+      <label for="laptopIp">IP LAPTOP</label>
+      <input id="laptopIp" name="laptopIp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.6" aria-describedby="ipNote" required>
+      <button type="submit">BUKA REMOTE CONTROL</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+    <p class="note" id="ipNote"><strong>Alamat terakhir:</strong> 192.168.1.6 · port 8000. Kalau IP laptop berubah, ganti angka di atas dengan IP terbaru.</p>
+    <footer>ANGSA · LOCAL WI-FI CONTROL</footer>
   </main>
   <script>
     (() => {
       "use strict";
-      const destination = "http://angsa-robot.local:8000/control";
-      document.getElementById("open").href = destination;
-      window.location.replace(destination);
+      const form = document.getElementById("remoteForm");
+      const input = document.getElementById("laptopIp");
+      const error = document.getElementById("error");
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const host = input.value.trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+        if (!/^[a-z0-9.-]+$/i.test(host) || host.startsWith(".") || host.endsWith(".")) {
+          error.textContent = "Masukkan IP laptop atau nama host yang valid.";
+          return;
+        }
+        error.textContent = "Membuka halaman kendali ANGSA…";
+        window.location.href = "http://" + host + ":8000/control";
+      });
     })();
   </script>
 </body>
