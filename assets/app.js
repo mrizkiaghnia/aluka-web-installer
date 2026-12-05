@@ -259,7 +259,7 @@
           finished = true;
           networkConfigState.textContent = 'WIFI FAILED';
           networkConfigState.className = 'usb-state-pill bad';
-          setNetworkStatus('Wi-Fi ANGSA gagal tersambung. Periksa SSID/password. Pilih SSID yang sama persis dengan Wi-Fi laptop tempat backend berjalan; jika laptop memakai hotspot HP, Aluka juga harus memakai hotspot itu.', 'error');
+          setNetworkStatus('Wi-Fi ANGSA gagal tersambung. Periksa SSID/password. Pilih SSID yang sama persis dengan Wi-Fi laptop tempat backend berjalan; jika laptop memakai hotspot HP, ANGSA juga harus memakai hotspot itu.', 'error');
           break;
         }
       }
@@ -271,7 +271,7 @@
           setNetworkStatus('Pengaturan tersimpan di XIAO, tetapi koneksi Wi-Fi belum terkonfirmasi. Pastikan SSID/password benar dan sama dengan Wi-Fi laptop/backend.', 'warn');
           finished = true;
         } else {
-          throw new Error('Aluka tidak mengonfirmasi penyimpanan Wi-Fi. Pastikan firmware robot v3.55 masih berjalan dan kabel USB data tetap terhubung, lalu coba simpan sekali lagi.');
+          throw new Error('ANGSA tidak mengonfirmasi penyimpanan Wi-Fi. Pastikan firmware robot v3.55 masih berjalan dan kabel USB data tetap terhubung, lalu coba simpan sekali lagi.');
         }
       }
     } catch (error) {
