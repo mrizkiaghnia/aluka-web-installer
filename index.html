@@ -786,6 +786,133 @@ body ::selection{background:#76b900!important;color:#fff!important;-webkit-text-
 .network-config-card .network-setup-icon{width:38px!important;height:38px!important;flex:0 0 auto!important;display:grid!important;place-items:center!important;color:#fff!important;background:rgba(118,185,0,.13)!important;border:1px solid rgba(118,185,0,.48)!important;border-radius:12px!important;box-shadow:none!important}
 .usb-port-icon{color:#fff!important;background:rgba(118,185,0,.13)!important;border:1px solid rgba(118,185,0,.48)!important;border-radius:12px!important}
 </style>
+
+<style id="akarnusa-soft-apple-cards-v1">
+/* Soft, layered card treatment for the Firmware and Remote Control panels. */
+.installer-panel,
+.installer-panel.remote-panel{
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:28px!important;
+  background:linear-gradient(145deg,rgba(25,30,26,.98),rgba(9,12,10,.98))!important;
+  box-shadow:0 28px 78px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.055)!important;
+}
+.installer-panel .panel-top{
+  min-height:78px!important;
+  height:auto!important;
+  padding:16px clamp(18px,3vw,30px)!important;
+  border-bottom:1px solid rgba(255,255,255,.09)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008))!important;
+}
+.installer-panel .panel-icon{
+  width:42px!important;height:42px!important;
+  border:1px solid rgba(118,185,0,.38)!important;
+  border-radius:14px!important;
+  background:rgba(118,185,0,.11)!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.06)!important;
+}
+.installer-panel .panel-icon svg{stroke:#fff!important}
+.installer-panel .panel-body{
+  padding:clamp(20px,3vw,32px)!important;
+}
+.installer-panel .connection-node{
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025))!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.06)!important;
+}
+.installer-panel .node-board{
+  border-color:rgba(118,185,0,.35)!important;
+  background:linear-gradient(145deg,rgba(118,185,0,.17),rgba(118,185,0,.055))!important;
+}
+.installer-panel .usb-port-card,
+.installer-panel .network-config-card{
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:23px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.052),rgba(255,255,255,.018))!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.045)!important;
+  padding:clamp(18px,2.4vw,25px)!important;
+}
+.installer-panel .usb-port-icon,
+.installer-panel .network-setup-icon{
+  border:1px solid rgba(118,185,0,.38)!important;
+  border-radius:14px!important;
+  background:rgba(118,185,0,.12)!important;
+  color:#fff!important;
+}
+.installer-panel .usb-select-wrap select,
+.installer-panel .network-field input{
+  border:1px solid rgba(255,255,255,.16)!important;
+  border-radius:14px!important;
+  background:rgba(0,0,0,.24)!important;
+}
+.installer-panel .usb-select-wrap select:focus,
+.installer-panel .network-field input:focus{
+  border-color:#76b900!important;
+  box-shadow:0 0 0 4px rgba(118,185,0,.13)!important;
+}
+.installer-panel .usb-state-pill{
+  border-radius:999px!important;
+  border-color:rgba(255,255,255,.17)!important;
+  background:rgba(255,255,255,.045)!important;
+}
+.installer-panel .install-main{
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:23px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045)!important;
+}
+.installer-panel .installer-blocked{
+  max-width:720px!important;
+  padding:12px 16px!important;
+  border:1px solid rgba(232,188,128,.2)!important;
+  border-radius:16px!important;
+  background:rgba(232,188,128,.055)!important;
+}
+.installer-panel .blocked-mark{
+  border:1px solid rgba(232,188,128,.35)!important;
+  border-radius:50%!important;
+  background:rgba(232,188,128,.08)!important;
+}
+.installer-panel .remote-launch-card{
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:24px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045)!important;
+  transition:border-color .25s,box-shadow .25s,transform .25s!important;
+}
+.installer-panel .remote-open-button{
+  border-radius:999px!important;
+}
+@media(hover:hover){
+  .installer-panel .usb-port-card,
+  .installer-panel .network-config-card,
+  .installer-panel .install-main,
+  .installer-panel .remote-launch-card{
+    transition:border-color .25s,box-shadow .25s,transform .25s!important;
+  }
+  .installer-panel .usb-port-card:hover,
+  .installer-panel .network-config-card:hover,
+  .installer-panel .install-main:hover,
+  .installer-panel .remote-launch-card:hover{
+    border-color:rgba(118,185,0,.26)!important;
+    box-shadow:0 18px 42px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.065)!important;
+    transform:translateY(-2px);
+  }
+}
+@media(max-width:540px){
+  .installer-panel,.installer-panel.remote-panel{border-radius:23px!important}
+  .installer-panel .panel-top{min-height:68px!important;padding:13px 17px!important}
+  .installer-panel .panel-body{padding:18px 14px!important}
+  .installer-panel .usb-port-card,
+  .installer-panel .network-config-card,
+  .installer-panel .install-main,
+  .installer-panel .remote-launch-card{border-radius:19px!important}
+  .installer-panel .installer-blocked{border-radius:14px!important}
+}
+</style>
+
 </head>
 <body><div class="eywa-network" aria-hidden="true"><svg viewBox="0 0 1440 980" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5de2ef"/><stop offset=".5" stop-color="#9d9aff"/><stop offset="1" stop-color="#71eee0"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" stroke="url(#r)" stroke-linecap="round" stroke-linejoin="round"><g class="glow" opacity=".2" stroke-width="6"><path d="M-15 0C120 80 40 160 160 230S205 350 135 430 100 570 220 660 250 800 175 980M35 0C140 100 200 120 190 245S290 350 260 450 330 550 380 610M1455 0C1320 80 1400 160 1280 230S1235 350 1305 430 1340 570 1220 660 1190 800 1265 980M1405 0C1300 100 1240 120 1250 245S1150 350 1180 450 1110 550 1060 610M440 1000C500 890 585 900 640 790S700 690 720 610M1000 1000C940 890 855 900 800 790S740 690 720 610"/></g><g opacity=".85" stroke-width="1.6"><path d="M-15 0C120 80 40 160 160 230S205 350 135 430 100 570 220 660 250 800 175 980M35 0C140 100 200 120 190 245S290 350 260 450 330 550 380 610M1455 0C1320 80 1400 160 1280 230S1235 350 1305 430 1340 570 1220 660 1190 800 1265 980M1405 0C1300 100 1240 120 1250 245S1150 350 1180 450 1110 550 1060 610M440 1000C500 890 585 900 640 790S700 690 720 610M1000 1000C940 890 855 900 800 790S740 690 720 610M160 230C80 220 55 270 20 325M135 430C220 405 280 460 300 520M220 660C145 640 95 700 80 770M1280 230C1360 220 1385 270 1420 325M1305 430C1220 405 1160 460 1140 520M1220 660C1295 640 1345 700 1360 770"/></g></g><g fill="#c0fbff" filter="url(#g)"><circle cx="160" cy="230" r="3"/><circle cx="135" cy="430" r="2.5"/><circle cx="220" cy="660" r="3"/><circle cx="1280" cy="230" r="3"/><circle cx="1305" cy="430" r="2.5"/><circle cx="1220" cy="660" r="3"/><circle cx="720" cy="610" r="3"/></g></svg></div><div class="eywa-spores" aria-hidden="true"></div>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
