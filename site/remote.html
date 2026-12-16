@@ -254,5 +254,35 @@ body :is(button:hover, #akarnusa-white-type-contract-v2){
       });
     })();
   </script>
+
+<script id="akarnusa-back-home-refresh-v1">
+(() => {
+  "use strict";
+  const projectRoot = new URL("./", window.location.href).pathname.replace(/\/+$/, "");
+  let previousPage;
+  try {
+    if (!document.referrer) return;
+    previousPage = new URL(document.referrer);
+  } catch (_) {
+    return;
+  }
+  const previousPath = previousPage.pathname.replace(/\/+$/, "");
+  const cameFromHome =
+    previousPage.origin === window.location.origin &&
+    (previousPath === projectRoot || previousPath === projectRoot + "/index.html");
+  if (!cameFromHome) return;
+
+  // Add a same-page history checkpoint. When Back is pressed, refresh the
+  // homepage instead of restoring an older copy from the browser BFCache.
+  window.history.pushState({ akarnusaRemoteBackCheckpoint: true }, "", window.location.href);
+  window.addEventListener("popstate", (event) => {
+    if (event.state && event.state.akarnusaRemoteBackCheckpoint) return;
+    const freshHome = new URL("./", window.location.href);
+    freshHome.searchParams.set("refresh", String(Date.now()));
+    window.location.replace(freshHome.href);
+  });
+})();
+</script>
+
 </body>
 </html>
