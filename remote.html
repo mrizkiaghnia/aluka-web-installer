@@ -3,10 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050607">
-<script id="akarnusa-theme-bootstrap">
-(()=>{try{const saved=localStorage.getItem("akarnusa-theme");document.documentElement.dataset.theme=saved==="light"?"light":"dark";}catch{document.documentElement.dataset.theme="dark";}})();
-</script>
+  <meta name="theme-color" content="#050a15">
   <title>AKARNUSA — Hubungkan Remote</title>
   <style>
     :root{color-scheme:light;--ink:#344154;--muted:#7d8790;--line:#e6ded3;--paper:#faf8f3;--card:#fffefa;--gold:#d7a94d;--navy:#243c50}
@@ -28,80 +25,6 @@
     .error{min-height:18px;margin:10px 0 0;color:#b44e45;font-size:11px}
     footer{text-align:center;margin-top:22px;color:#aaa49a;font-size:9px;letter-spacing:.12em}
   
-<style id="akarnusa-remote-theme-v1">
-:root{
-  color-scheme:dark;
-  --ink:#f5f7f2;
-  --muted:#aab5a4;
-  --line:#303a2d;
-  --paper:#050706;
-  --card:#101610;
-  --gold:#76b900;
-  --navy:#76b900;
-}
-html[data-theme="dark"]{color-scheme:dark;background:#050706}
-html[data-theme="dark"] body{
-  background:#050706!important;
-  color:#f5f7f2!important;
-}
-html[data-theme="dark"] main{
-  background:#101610!important;
-  border-color:rgba(255,255,255,.14)!important;
-  box-shadow:0 22px 64px rgba(0,0,0,.34)!important;
-}
-html[data-theme="dark"] h1{color:#fff!important}
-html[data-theme="dark"] .intro{color:rgba(255,255,255,.75)!important}
-html[data-theme="dark"] label{color:rgba(255,255,255,.78)!important}
-html[data-theme="dark"] input{
-  color:#fff!important;
-  background:#080c09!important;
-  border-color:rgba(255,255,255,.22)!important;
-}
-html[data-theme="dark"] input:focus{border-color:#76b900!important;box-shadow:0 0 0 3px rgba(118,185,0,.18)!important}
-html[data-theme="dark"] form button{
-  background:#76b900!important;
-  color:#fff!important;
-}
-html[data-theme="dark"] .note{
-  background:#0b100c!important;
-  border:1px solid rgba(118,185,0,.22)!important;
-  color:rgba(255,255,255,.72)!important;
-}
-html[data-theme="dark"] .note strong{color:#fff!important}
-html[data-theme="dark"] footer{color:rgba(255,255,255,.55)!important}
-.theme-toggle{
-  position:fixed!important;
-  z-index:10!important;
-  top:18px!important;
-  right:18px!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:8px!important;
-  width:auto!important;
-  min-height:40px!important;
-  margin:0!important;
-  padding:0 13px!important;
-  border:1px solid rgba(255,255,255,.22)!important;
-  border-radius:999px!important;
-  background:rgba(18,24,17,.92)!important;
-  color:#fff!important;
-  font:650 12px/1 Inter,ui-sans-serif,system-ui,sans-serif!important;
-  letter-spacing:0!important;
-  cursor:pointer!important;
-  box-shadow:none!important;
-}
-.theme-toggle svg{width:16px!important;height:16px!important;stroke:currentColor!important;fill:none!important}
-.theme-toggle .icon-moon{display:none!important}
-html[data-theme="light"] .theme-toggle{
-  background:#fff!important;
-  color:#172016!important;
-  border-color:#d4ddce!important;
-}
-html[data-theme="light"] .theme-toggle .icon-sun{display:none!important}
-html[data-theme="light"] .theme-toggle .icon-moon{display:block!important}
-@media(max-width:540px){.theme-toggle{top:12px!important;right:12px!important;min-height:36px!important;padding:0 11px!important}}
-</style>
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><style id="akarnusa-eywa-theme">:root{color-scheme:dark!important;--ink:#e7fbff;--muted:#9abac5;--line:#285062;--paper:#050a15;--card:#0b1928;--gold:#78e8ee;--navy:#081725}*{box-sizing:border-box}html,body{min-height:100%;background:#050a15!important;color:#e7fbff!important}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0,#14384a 0,transparent 52%),radial-gradient(ellipse at 90% 80%,#27255a55 0,transparent 38%),#050a15!important;font-family:'Manrope',sans-serif!important;isolation:isolate}.eywa-network,.eywa-spores{position:fixed;inset:0;z-index:0;pointer-events:none}.eywa-network{opacity:.32;mix-blend-mode:screen}.eywa-network svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #64dff455)}.eywa-spores{opacity:.3;background-image:radial-gradient(circle at 17% 18%,#b2fbff 0 1px,transparent 2px),radial-gradient(circle at 76% 28%,#9c9aff 0 1px,transparent 2px),radial-gradient(circle at 63% 76%,#7ce8ed 0 1px,transparent 2px)}main{position:relative;z-index:2;width:min(100%,440px)!important;padding:32px 27px 26px!important;border:1px solid #57c9d34d!important;border-radius:24px!important;background:linear-gradient(145deg,#0d1d2cec,#081523ef)!important;box-shadow:0 24px 85px #0009,0 0 36px #4bd5e51c!important;backdrop-filter:blur(22px)!important}.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px!important}.brand img{width:40px!important;height:40px!important;object-fit:contain;filter:drop-shadow(0 0 10px #73eaf083)}.brand strong{font:800 16px 'Exo 2',sans-serif!important;letter-spacing:.22em;color:#efffff!important}h1{text-align:center;font:700 25px/1.25 'Exo 2',sans-serif!important;margin:0 0 10px!important;color:#eaffff!important}.intro{text-align:center;font-size:13px;line-height:1.75;color:#a7c5ce!important;margin:0 0 25px!important}label{display:block;font-size:10px;font-weight:800;letter-spacing:.13em;color:#8de9ee!important;margin:0 0 8px}input{width:100%;height:50px;border:1px solid #326273!important;border-radius:12px!important;background:#06111c!important;padding:0 14px;font:700 16px ui-monospace,Consolas,monospace;color:#eaffff!important;outline:none}input:focus{border-color:#7ce9ed!important;box-shadow:0 0 0 3px #74e5ed25!important}button{width:100%;min-height:50px;margin-top:13px;border:1px solid #a5ffff6b!important;border-radius:12px!important;background:linear-gradient(110deg,#7cebf0,#9b9bff)!important;color:#071421!important;font:800 11px 'Manrope',sans-serif!important;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 22px #54dce52a!important}button:hover{filter:brightness(1.08);box-shadow:0 0 28px #67e5ef65!important}.note{margin:18px 0 0;padding:13px 14px;border-radius:12px!important;background:#102739!important;border:1px solid #2d5e70!important;color:#a5c5ce!important;font-size:11px;line-height:1.7}.note strong{color:#e5fcff!important}.error{min-height:18px;margin:10px 0 0;color:#ff9cae!important;font-size:11px}footer{text-align:center;margin-top:23px;color:#6f929f!important;font-size:9px;letter-spacing:.15em}@media(max-width:480px){main{padding:28px 20px 22px!important;border-radius:20px!important}.eywa-network,.eywa-spores{opacity:.22}}</style><script id="akarnusa-remove-leaked-font-import">
 (function () {
@@ -261,70 +184,8 @@ main footer{margin-top:24px!important;letter-spacing:.14em!important}
 </style>
 
 
-<style id="akarnusa-remote-readable-theme-v2">
-html[data-theme="dark"]{color-scheme:dark!important;background:#050706!important}
-html[data-theme="dark"] body{color:#fff!important;background:#050706!important}
-html[data-theme="dark"] body :is(h1,h2,h3,strong,label,button){
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
-}
-html[data-theme="dark"] .intro,
-html[data-theme="dark"] .note,
-html[data-theme="dark"] footer,
-html[data-theme="dark"] .error{
-  color:rgba(255,255,255,.78)!important;-webkit-text-fill-color:rgba(255,255,255,.78)!important;
-}
-html[data-theme="dark"] main{background:#101610!important;border-color:#344130!important}
-html[data-theme="dark"] input{
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
-  background:#080c09!important;border-color:#4a5547!important;
-}
-html[data-theme="dark"] input::placeholder{color:#aab5a4!important;-webkit-text-fill-color:#aab5a4!important}
-html[data-theme="dark"] form button{background:#76b900!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html[data-theme="dark"] .note{background:#0b100c!important;border-color:#35472b!important}
-html[data-theme="dark"] .note strong{color:#fff!important;-webkit-text-fill-color:#fff!important}
-html[data-theme="dark"] footer{color:#aab5a4!important;-webkit-text-fill-color:#aab5a4!important}
-
-html[data-theme="light"]{color-scheme:light!important;background:#f5f7f2!important}
-html[data-theme="light"] body{color:#151b14!important;background:#f5f7f2!important}
-html[data-theme="light"] body *{
-  color:#151b14!important;-webkit-text-fill-color:#151b14!important;text-shadow:none!important;
-}
-html[data-theme="light"] h1,html[data-theme="light"] label,
-html[data-theme="light"] .note strong{
-  color:#151b14!important;-webkit-text-fill-color:#151b14!important;
-}
-html[data-theme="light"] .intro,
-html[data-theme="light"] .note,
-html[data-theme="light"] footer,
-html[data-theme="light"] .error{
-  color:#4b5848!important;-webkit-text-fill-color:#4b5848!important;
-}
-html[data-theme="light"] main{
-  background:#fff!important;border-color:#dbe4d5!important;
-  box-shadow:0 18px 46px rgba(30,50,24,.09)!important;
-}
-html[data-theme="light"] input{
-  background:#fff!important;color:#151b14!important;-webkit-text-fill-color:#151b14!important;
-  border-color:#c6d1bf!important;
-}
-html[data-theme="light"] input::placeholder{color:#697764!important;-webkit-text-fill-color:#697764!important}
-html[data-theme="light"] form button{
-  background:#76b900!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
-}
-html[data-theme="light"] .note{background:#f0f5eb!important;border:1px solid #dce7d4!important}
-html[data-theme="light"] .theme-toggle{
-  background:#fff!important;color:#172016!important;border-color:#cbd6c5!important;
-}
-html[data-theme="light"] .theme-toggle .icon-moon{stroke:#172016!important}
-html[data-theme="light"] footer{color:#697764!important;-webkit-text-fill-color:#697764!important}
-</style>
 </head>
 <body>
-<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
-<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
-<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path></svg>
-<span data-theme-label>Light mode</span>
-</button>
 <div class="eywa-network" aria-hidden="true"><svg viewBox="0 0 1440 980" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5de2ef"/><stop offset=".5" stop-color="#9d9aff"/><stop offset="1" stop-color="#71eee0"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" stroke="url(#r)" stroke-linecap="round" stroke-linejoin="round"><g class="glow" opacity=".2" stroke-width="6"><path d="M-15 0C120 80 40 160 160 230S205 350 135 430 100 570 220 660 250 800 175 980M35 0C140 100 200 120 190 245S290 350 260 450 330 550 380 610M1455 0C1320 80 1400 160 1280 230S1235 350 1305 430 1340 570 1220 660 1190 800 1265 980M1405 0C1300 100 1240 120 1250 245S1150 350 1180 450 1110 550 1060 610M440 1000C500 890 585 900 640 790S700 690 720 610M1000 1000C940 890 855 900 800 790S740 690 720 610"/></g><g opacity=".85" stroke-width="1.6"><path d="M-15 0C120 80 40 160 160 230S205 350 135 430 100 570 220 660 250 800 175 980M35 0C140 100 200 120 190 245S290 350 260 450 330 550 380 610M1455 0C1320 80 1400 160 1280 230S1235 350 1305 430 1340 570 1220 660 1190 800 1265 980M1405 0C1300 100 1240 120 1250 245S1150 350 1180 450 1110 550 1060 610M440 1000C500 890 585 900 640 790S700 690 720 610M1000 1000C940 890 855 900 800 790S740 690 720 610M160 230C80 220 55 270 20 325M135 430C220 405 280 460 300 520M220 660C145 640 95 700 80 770M1280 230C1360 220 1385 270 1420 325M1305 430C1220 405 1160 460 1140 520M1220 660C1295 640 1345 700 1360 770"/></g></g><g fill="#c0fbff" filter="url(#g)"><circle cx="160" cy="230" r="3"/><circle cx="135" cy="430" r="2.5"/><circle cx="220" cy="660" r="3"/><circle cx="1280" cy="230" r="3"/><circle cx="1305" cy="430" r="2.5"/><circle cx="1220" cy="660" r="3"/><circle cx="720" cy="610" r="3"/></g></svg></div><div class="eywa-spores" aria-hidden="true"></div>
   <main>
     <div class="brand">
@@ -360,27 +221,5 @@ html[data-theme="light"] footer{color:#697764!important;-webkit-text-fill-color:
       });
     })();
   </script>
-<script id="akarnusa-theme-controller">
-(()=>{
- const root=document.documentElement,button=document.getElementById("theme-toggle"),meta=document.querySelector('meta[name="theme-color"]');
- if(!button)return;
- const refresh=()=>{
-  const light=root.dataset.theme==="light",next=light?"dark":"light";
-  button.setAttribute("aria-label","Switch to "+next+" mode");
-  button.setAttribute("title","Switch to "+next+" mode");
-  button.setAttribute("aria-pressed",String(light));
-  const label=button.querySelector("[data-theme-label]");
-  if(label)label.textContent=next==="light"?"Light mode":"Dark mode";
-  if(meta)meta.setAttribute("content",light?"#f5f7f2":"#050706");
- };
- button.addEventListener("click",()=>{
-  const next=root.dataset.theme==="light"?"dark":"light";
-  root.dataset.theme=next;
-  try{localStorage.setItem("akarnusa-theme",next)}catch{}
-  refresh();
- });
- refresh();
-})();
-</script>
 </body>
 </html>
