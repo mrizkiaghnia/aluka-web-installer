@@ -1225,6 +1225,77 @@ body::before,body::after{
 }
 </style>
 
+
+<style id="akarnusa-unified-section-frame-v1">
+/* Keep each section title and every related control inside one shared frame. */
+#installer.installer-section,
+#remote-control.installer-section{
+  box-sizing:border-box!important;
+  width:min(1120px,calc(100% - 48px))!important;
+  max-width:1120px!important;
+  margin:34px auto 48px!important;
+  padding:clamp(22px,3.2vw,38px)!important;
+  border:1px solid rgba(118,185,0,.48)!important;
+  border-radius:26px!important;
+  background:linear-gradient(155deg,rgba(118,185,0,.055),rgba(12,14,12,.94) 30%,rgba(7,8,9,.98))!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  overflow:hidden!important;
+}
+#installer .installer-intro,
+#remote-control .installer-intro{
+  margin:0 0 24px!important;
+  padding:0 0 22px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(118,185,0,.34)!important;
+}
+#installer>.installer-panel,
+#remote-control>.installer-panel{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#installer>.installer-panel>.panel-top,
+#remote-control>.installer-panel>.panel-top{
+  padding:0 0 20px!important;
+}
+#installer>.installer-panel>.panel-top::after,
+#remote-control>.installer-panel>.panel-top::after{
+  left:0!important;
+  width:100%!important;
+  background:rgba(118,185,0,.38)!important;
+}
+#installer .usb-port-card,
+#installer .network-config-card{
+  border-top-color:rgba(118,185,0,.34)!important;
+}
+#installer .install-main{
+  border-top-color:rgba(118,185,0,.34)!important;
+  border-bottom-color:rgba(118,185,0,.34)!important;
+}
+#remote-control .remote-launch-card{
+  padding:4px 0!important;
+}
+@media(max-width:760px){
+  #installer.installer-section,
+  #remote-control.installer-section{
+    width:calc(100% - 28px)!important;
+    margin:24px auto 36px!important;
+    padding:22px 18px!important;
+    border-radius:22px!important;
+  }
+  #installer .installer-intro,
+  #remote-control .installer-intro{
+    margin-bottom:20px!important;
+    padding-bottom:18px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="nav-wrap" id="top">
