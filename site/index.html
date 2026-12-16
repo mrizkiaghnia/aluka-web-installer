@@ -605,6 +605,127 @@ a{color:inherit}
 }
 </style>
 
+<style id="akarnusa-color-harmony-v1">
+:root{
+  --ak-bg:#050a15;
+  --ak-surface:#0b1928;
+  --ak-surface-2:#102438;
+  --ak-surface-3:#142d40;
+  --ak-border:#285062;
+  --ak-border-soft:#28506288;
+  --ak-text:#e7fbff;
+  --ak-muted:#a0bbc5;
+  --ak-dim:#7395a2;
+  --ak-cyan:#78e8ee;
+  --ak-cyan-soft:#b9f8f8;
+  --ak-violet:#a39aff;
+  --ak-success:#82e8ca;
+  --ak-warning:#b5adff;
+  --ak-danger:#ff9eae;
+}
+html,body{background:var(--ak-bg)!important;color:var(--ak-text)!important}
+body{font-family:'Manrope',system-ui,sans-serif!important}
+h1,h2,h3,h4,.panel-title strong,.step-card h3,.install-main-copy h3,.safety-note strong{
+  color:var(--ak-text)!important;
+}
+p,.hero-copy,.installer-intro>p,.section-heading>p,.compat-copy p,
+.step-card p,.install-main-copy p,.network-config-copy,.safety-note p{
+  color:var(--ak-muted)!important;
+}
+.nav-wrap{background:#050b16ed!important;border-bottom-color:#28506288!important}
+.nav-links,.footer{color:var(--ak-dim)!important}
+.nav-links a:hover,.footer a:hover{color:var(--ak-cyan-soft)!important}
+.installer-panel,.usb-port-card,.network-config-card,.step-card,.install-main,.safety-note{
+  background:linear-gradient(145deg,#0d1e2fee 0%,#091624f2 100%)!important;
+  border:1px solid var(--ak-border-soft)!important;
+  box-shadow:0 18px 60px #0006,0 0 24px #55dfe90b!important;
+  color:var(--ak-text)!important;
+}
+.panel-top,.panel-foot,.network-config-footnote{border-color:#28506288!important}
+.panel-icon,.usb-port-icon{
+  background:#113244!important;border:1px solid #377989!important;color:var(--ak-cyan)!important;
+}
+.panel-icon svg,.usb-port-icon svg{stroke:currentColor!important}
+.panel-title strong,.usb-port-heading strong{color:var(--ak-text)!important}
+.panel-title small,.panel-version,.installer-caption,.usb-port-heading small,
+.usb-port-help,.network-field-help,.network-config-footnote,.spec-row span{
+  color:var(--ak-dim)!important;
+}
+.connection-line{border-color:#39788b!important}
+.connection-node{background:#102b3c!important;border-color:#356b7d!important;color:#b9edf1!important}
+.node-board{background:#153748!important;border-color:#4d9eaa!important;color:var(--ak-cyan)!important}
+.panel-status{color:var(--ak-muted)!important}
+.panel-status .status-light{background:var(--ak-cyan)!important;box-shadow:0 0 10px #78e8ee88!important}
+.panel-status .status-light.ready{background:var(--ak-success)!important;box-shadow:0 0 10px #82e8ca88!important}
+.panel-status .status-light.bad{background:var(--ak-danger)!important;box-shadow:0 0 10px #ff9eae77!important}
+.install-main{background:linear-gradient(125deg,#0c2031,#102b3a)!important}
+.install-main-copy h3{color:var(--ak-cyan-soft)!important}
+.installer-blocked{
+  max-width:720px!important;margin:14px auto 0!important;padding:13px 15px!important;
+  border:1px solid #446c9a!important;border-radius:13px!important;
+  background:linear-gradient(120deg,#111f36,#162b43)!important;
+  color:#c9d9f4!important;
+}
+.blocked-mark,.safety-symbol{
+  border:1px solid #6684ba!important;background:#142b46!important;
+  color:var(--ak-violet)!important;
+}
+.slot-message{color:#c4c9ff!important}
+.panel-foot{color:var(--ak-dim)!important}
+.panel-foot i{background:var(--ak-success)!important;box-shadow:0 0 8px #82e8ca66}
+.usb-state-pill{
+  background:#091a29!important;border:1px solid #315d71!important;color:#b9d4dc!important;
+}
+.usb-state-pill.ready{background:#0c302d!important;border-color:#398b78!important;color:var(--ak-success)!important}
+.usb-state-pill.warn{
+  background:#191d3a!important;border-color:#625e9d!important;color:var(--ak-warning)!important;
+}
+.usb-state-pill.bad{background:#321c2b!important;border-color:#87485a!important;color:var(--ak-danger)!important}
+.usb-select-wrap>span,.network-field>span,.network-config-card label{
+  color:#9bc5cf!important;
+}
+.usb-select-wrap select,.network-field input,.network-config-card input,
+input,select,textarea{
+  background:#061523!important;border:1px solid #315d71!important;color:var(--ak-text)!important;
+}
+input::placeholder,.network-field input::placeholder{color:#6f929f!important}
+.usb-select-wrap select{
+  background-image:linear-gradient(45deg,transparent 50%,#78e8ee 50%),linear-gradient(135deg,#78e8ee 50%,transparent 50%)!important;
+}
+.usb-select-wrap select option{background:#0b1928!important;color:var(--ak-text)!important}
+input:focus,select:focus,textarea:focus,.usb-select-wrap select:focus,.network-field input:focus{
+  border-color:var(--ak-cyan)!important;box-shadow:0 0 0 3px #78e8ee20!important;
+}
+.button-secondary{
+  background:#123044!important;border:1px solid #397d8d!important;color:#d6fbff!important;
+}
+.button-secondary:hover{background:#194357!important;border-color:var(--ak-cyan)!important}
+.usb-refresh-button{
+  background:#10273a!important;border:1px solid #315d71!important;color:var(--ak-cyan-soft)!important;
+}
+.usb-refresh-button:hover{background:#17394b!important;border-color:var(--ak-cyan)!important}
+.usb-port-detail{color:#c0d8df!important}
+.usb-port-detail:before{background:#668b99!important}
+.usb-port-detail.ready:before{background:var(--ak-success)!important;box-shadow:0 0 9px #82e8ca88!important}
+.usb-port-detail.warn:before{background:var(--ak-violet)!important;box-shadow:0 0 9px #a39aff88!important}
+.usb-port-detail.bad:before{background:var(--ak-danger)!important;box-shadow:0 0 9px #ff9eae88!important}
+.network-config-status{color:var(--ak-muted)!important}
+.network-config-status.ready{color:var(--ak-success)!important}
+.network-config-status.warn{color:var(--ak-warning)!important}
+.network-config-status.error{color:var(--ak-danger)!important}
+.network-config-actions .button:disabled,.install-button:disabled{
+  opacity:.62!important;background:#26364d!important;border:1px solid #52658a!important;
+  color:#c2c9e6!important;box-shadow:none!important;filter:none!important;
+}
+.step-top svg{stroke:var(--ak-cyan)!important}
+.step-top span{color:var(--ak-violet)!important}
+.spec-panel{background:#0b1a29!important;border:1px solid #285062!important;border-radius:18px!important}
+.spec-row{border-color:#24485b!important}
+.spec-row strong{color:#d9f4f7!important}
+.safety-note{background:linear-gradient(125deg,#0e2030,#101c32)!important}
+.footer{border-top-color:#28506288!important}
+::selection{background:#78e8ee;color:#04121c}
+</style>
 </head>
 <body><div class="eywa-network" aria-hidden="true"><svg viewBox="0 0 1440 980" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5de2ef"/><stop offset=".5" stop-color="#9d9aff"/><stop offset="1" stop-color="#71eee0"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" stroke="url(#r)" stroke-linecap="round" stroke-linejoin="round"><g class="glow" opacity=".2" stroke-width="6"><path d="M-15 0C120 80 40 160 160 230S205 350 135 430 100 570 220 660 250 800 175 980M35 0C140 100 200 120 190 245S290 350 260 450 330 550 380 610M1455 0C1320 80 1400 160 1280 230S1235 350 1305 430 1340 570 1220 660 1190 800 1265 980M1405 0C1300 100 1240 120 1250 245S1150 350 1180 450 1110 550 1060 610M440 1000C500 890 585 900 640 790S700 690 720 610M1000 1000C940 890 855 900 800 790S740 690 720 610"/></g><g opacity=".85" stroke-width="1.6"><path d="M-15 0C120 80 40 160 160 230S205 350 135 430 100 570 220 660 250 800 175 980M35 0C140 100 200 120 190 245S290 350 260 450 330 550 380 610M1455 0C1320 80 1400 160 1280 230S1235 350 1305 430 1340 570 1220 660 1190 800 1265 980M1405 0C1300 100 1240 120 1250 245S1150 350 1180 450 1110 550 1060 610M440 1000C500 890 585 900 640 790S700 690 720 610M1000 1000C940 890 855 900 800 790S740 690 720 610M160 230C80 220 55 270 20 325M135 430C220 405 280 460 300 520M220 660C145 640 95 700 80 770M1280 230C1360 220 1385 270 1420 325M1305 430C1220 405 1160 460 1140 520M1220 660C1295 640 1345 700 1360 770"/></g></g><g fill="#c0fbff" filter="url(#g)"><circle cx="160" cy="230" r="3"/><circle cx="135" cy="430" r="2.5"/><circle cx="220" cy="660" r="3"/><circle cx="1280" cy="230" r="3"/><circle cx="1305" cy="430" r="2.5"/><circle cx="1220" cy="660" r="3"/><circle cx="720" cy="610" r="3"/></g></svg></div><div class="eywa-spores" aria-hidden="true"></div>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
