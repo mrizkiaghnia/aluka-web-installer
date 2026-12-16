@@ -974,6 +974,233 @@ body::before,body::after{
   filter:none!important;
 }
 </style>
+
+<style id="akarnusa-open-editorial-layout-v1">
+/* Open editorial layout: remove oversized wrappers and let section dividers do the grouping. */
+#installer>.installer-panel,
+#remote-control>.installer-panel{
+  width:100%!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#installer>.installer-panel>.panel-top,
+#remote-control>.installer-panel>.panel-top{
+  position:relative!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:0 0 22px!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#installer>.installer-panel>.panel-top::after,
+#remote-control>.installer-panel>.panel-top::after{
+  content:"";
+  position:absolute;
+  left:calc(50% - 50vw);
+  bottom:0;
+  width:100vw;
+  height:1px;
+  background:rgba(255,255,255,.16);
+  pointer-events:none;
+}
+#installer>.installer-panel>.panel-top .panel-title,
+#remote-control>.installer-panel>.panel-top .panel-title{
+  gap:14px!important;
+}
+#installer>.installer-panel>.panel-top .panel-title strong,
+#remote-control>.installer-panel>.panel-top .panel-title strong{
+  font-size:20px!important;
+  font-weight:650!important;
+  letter-spacing:-.035em!important;
+}
+#installer>.installer-panel>.panel-top .panel-icon,
+#remote-control>.installer-panel>.panel-top .panel-icon{
+  width:36px!important;
+  height:36px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#installer>.installer-panel>.panel-body,
+#remote-control>.installer-panel>.panel-body{
+  padding:26px 0 0!important;
+}
+/* USB and network controls become clean sections instead of nested cards. */
+#installer .usb-port-card,
+#installer .network-config-card{
+  width:100%!important;
+  max-width:none!important;
+  margin:26px 0 0!important;
+  padding:24px 0!important;
+  border:0!important;
+  border-top:1px solid rgba(255,255,255,.14)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#installer .usb-port-card:hover,
+#installer .network-config-card:hover{
+  border-color:rgba(255,255,255,.2)!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#installer .install-main{
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  margin:28px 0 0!important;
+  padding:25px 0!important;
+  border:0!important;
+  border-top:1px solid rgba(255,255,255,.14)!important;
+  border-bottom:1px solid rgba(255,255,255,.14)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#installer .installer-blocked{
+  max-width:none!important;
+  margin:16px 0 0!important;
+  padding:9px 0 9px 14px!important;
+  border:0!important;
+  border-left:2px solid rgba(118,185,0,.75)!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+/* Remote Control uses the same open layout; keep the CTA itself prominent. */
+#remote-control .remote-launch-card{
+  width:100%!important;
+  margin:0!important;
+  padding:4px 0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#remote-control .remote-launch-card:hover{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#remote-control .remote-launch-copy{max-width:720px!important}
+#remote-control .remote-open-button{flex:0 0 auto!important}
+/* Three steps: open columns with full-bleed horizontal rails, no card outlines. */
+#how-it-works .steps-grid{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:0!important;
+  border:0!important;
+}
+#how-it-works .steps-grid::before,
+#how-it-works .steps-grid::after{
+  content:"";
+  position:absolute;
+  left:calc(50% - 50vw);
+  width:100vw;
+  height:1px;
+  background:rgba(255,255,255,.17);
+  pointer-events:none;
+}
+#how-it-works .steps-grid::before{top:0}
+#how-it-works .steps-grid::after{bottom:0}
+#how-it-works .step-card{
+  position:relative!important;
+  min-height:0!important;
+  padding:30px clamp(18px,3vw,34px)!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#how-it-works .step-card:first-child{padding-left:0!important}
+#how-it-works .step-card:last-child{padding-right:0!important}
+#how-it-works .step-card+.step-card{
+  border-left:1px solid rgba(255,255,255,.13)!important;
+}
+#how-it-works .step-card:hover{
+  border-color:rgba(255,255,255,.13)!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#how-it-works .step-top{margin-bottom:25px!important}
+#how-it-works .step-top span{
+  font-size:12px!important;
+  font-weight:650!important;
+  letter-spacing:.12em!important;
+  opacity:.76!important;
+}
+#how-it-works .step-top svg{width:32px!important;height:32px!important}
+#how-it-works .step-card h3{
+  margin:0 0 9px!important;
+  font-size:21px!important;
+  font-weight:650!important;
+}
+#how-it-works .step-card p{
+  max-width:310px!important;
+  font-size:13px!important;
+  line-height:1.8!important;
+}
+@media(max-width:760px){
+  #installer>.installer-panel>.panel-body,
+  #remote-control>.installer-panel>.panel-body{padding-top:22px!important}
+  #installer .usb-port-card,
+  #installer .network-config-card{padding:22px 0!important}
+  #installer .install-main{
+    align-items:flex-start!important;
+    padding:22px 0!important;
+  }
+  #remote-control .remote-launch-card{
+    align-items:flex-start!important;
+    gap:22px!important;
+  }
+  #how-it-works .steps-grid{
+    grid-template-columns:1fr!important;
+  }
+  #how-it-works .step-card,
+  #how-it-works .step-card:first-child,
+  #how-it-works .step-card:last-child{
+    padding:24px 0!important;
+  }
+  #how-it-works .step-card+.step-card{
+    border-left:0!important;
+  }
+  #how-it-works .step-card+.step-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:calc(50% - 50vw);
+    width:100vw;
+    height:1px;
+    background:rgba(255,255,255,.15);
+    pointer-events:none;
+  }
+  #how-it-works .step-top{margin-bottom:17px!important}
+  #how-it-works .step-card p{max-width:560px!important}
+}
+@media(max-width:540px){
+  #installer>.installer-panel>.panel-top,
+  #remote-control>.installer-panel>.panel-top{padding-bottom:18px!important}
+  #installer .install-main{
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:16px!important;
+  }
+  #remote-control .remote-launch-card{
+    flex-direction:column!important;
+    align-items:stretch!important;
+  }
+  #remote-control .remote-open-button{width:100%!important}
+}
+</style>
+
 </head>
 <body>
 <header class="nav-wrap" id="top">
