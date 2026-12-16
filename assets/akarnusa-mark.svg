@@ -1,12 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">AKARNUSA geometric root mark</title>
-  <desc id="desc">A minimal geometric letter A with branching angular roots.</desc>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="#163D33"/>
-  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="#3D6557" stroke-width="1.5"/>
-  <path d="M12.5 47.5 32 11.5 51.5 47.5" fill="none" stroke="#F0E8D5" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M21.5 31.5h21" fill="none" stroke="#F0E8D5" stroke-width="4.2" stroke-linecap="square"/>
-  <path d="M32 31.5v8.5l-8.5 7v8.5M32 40l8.5 7v8.5M23.5 47h-7v6.5M40.5 47h7v6.5" fill="none" stroke="#AFC7AE" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M23.5 47 19 43.5M40.5 47 45 43.5" fill="none" stroke="#AFC7AE" stroke-width="2" stroke-linecap="square"/>
-  <rect x="13.7" y="52.2" width="3" height="3" fill="#F0E8D5"/>
-  <rect x="47.3" y="52.2" width="3" height="3" fill="#F0E8D5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 356" role="img" aria-labelledby="title desc">
+  <title id="title">AKARNUSA root emblem</title>
+  <desc id="desc">Approved AKARNUSA geometric A symbol with branching angular roots.</desc>
+  <path d="M 314 0 L 302 0 L 288 4 L 284 10 L 261 40 L 166 174 L 133 207 L 90 213 L 41 214 L 34 216 L 0 245 L 15 244 L 51 218 L 57 216 L 164 217 L 165 219 L 133 253 L 88 262 L 46 302 L 62 301 L 66 299 L 96 270 L 127 266 L 138 263 L 139 313 L 148 298 L 148 259 L 150 253 L 184 219 L 197 217 L 210 211 L 247 173 L 247 220 L 244 224 L 197 258 L 192 264 L 191 323 L 202 306 L 202 280 L 205 269 L 254 235 L 262 225 L 284 87 L 298 106 L 299 155 L 297 161 L 249 211 L 239 215 L 165 216 L 100 220 L 92 223 L 51 254 L 35 263 L 67 260 L 102 233 L 108 231 L 215 230 L 216 232 L 184 266 L 139 275 L 97 315 L 113 314 L 117 312 L 147 283 L 178 279 L 189 276 L 190 326 L 199 311 L 199 272 L 201 266 L 235 232 L 248 230 L 261 224 L 284 202 L 284 249 L 281 253 L 234 287 L 229 293 L 228 352 L 239 335 L 239 309 L 242 298 L 291 264 L 299 254 L 299 210 L 314 210 L 314 254 L 322 264 L 371 298 L 374 309 L 374 335 L 385 352 L 384 293 L 379 287 L 332 253 L 329 249 L 329 202 L 352 224 L 365 230 L 378 232 L 412 266 L 414 272 L 414 311 L 423 326 L 424 276 L 435 279 L 466 283 L 496 312 L 500 314 L 516 315 L 474 275 L 429 266 L 397 232 L 398 230 L 505 231 L 511 233 L 546 260 L 570 263 L 554 254 L 513 223 L 505 220 L 440 216 L 366 215 L 356 211 L 308 161 L 306 155 L 307 106 L 321 87 L 321 0 Z" fill="#F1EAD8" fill-rule="evenodd"/>
 </svg>
