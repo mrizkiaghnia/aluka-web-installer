@@ -90,7 +90,7 @@
       blocked.hidden = false;
       blockedMessage.textContent = 'Gunakan Google Chrome atau Microsoft Edge versi terbaru di komputer desktop/laptop.';
     } else if (!firmwareReady) {
-      actionTitle.textContent = selectedPort ? 'Port USB sudah dipilih' : 'Pilih port USB untuk Akar';
+      actionTitle.textContent = selectedPort ? 'Port USB sudah dipilih' : 'Pilih port USB untuk Nusa';
       actionDescription.textContent = selectedPort ? 'Port tersimpan. Tombol instalasi akan aktif setelah firmware factory tersedia.' : 'Hubungkan XIAO ESP32-S3, lalu pilih port USB. Firmware akan dipasang setelah file factory tersedia.';
       blocked.hidden = false;
       blockedMessage.textContent = 'Firmware factory ESP32-S3 belum tersedia di folder site/firmware. Port USB bisa dipilih sekarang, tetapi proses flash belum dapat dimulai.';
@@ -100,7 +100,7 @@
       blocked.hidden = false;
       blockedMessage.textContent = 'Belum ada port USB yang dipilih. Klik “Pilih port USB” dan pilih perangkat XIAO ESP32-S3.';
     } else {
-      actionTitle.textContent = 'AKAR siap dipasang';
+      actionTitle.textContent = 'NUSA siap dipasang';
       actionDescription.textContent = 'Port USB sudah dipilih. Mulai instalasi firmware untuk XIAO ESP32-S3.';
       blocked.hidden = true;
     }
@@ -128,7 +128,7 @@
       if (networkConfigStatus.textContent === 'Tunggu proses flash selesai sebelum mengirim konfigurasi jaringan.') {
         setNetworkStatus('Proses flash sudah berhenti. Bila Wi-Fi lama masih sama, tidak perlu kirim konfigurasi ulang.', '');
       } else if (!networkConfigStatus.classList.contains('ready') && !networkConfigStatus.classList.contains('error') && !networkConfigStatus.classList.contains('warn')) {
-        setNetworkStatus('Isi Wi-Fi; backend laptop akan ditemukan otomatis. Lalu simpan ke Akar.', '');
+        setNetworkStatus('Isi Wi-Fi; backend laptop akan ditemukan otomatis. Lalu simpan ke Nusa.', '');
       }
     }
   }
@@ -201,7 +201,7 @@
     saveNetworkButton.textContent = 'Mengirim konfigurasi…';
     networkConfigState.textContent = 'CHECKING USB';
     networkConfigState.className = 'usb-state-pill warn';
-    setNetworkStatus('Membuka koneksi USB ke Akar…', 'warn');
+    setNetworkStatus('Membuka koneksi USB ke Nusa…', 'warn');
 
     let openedHere = false;
     let reader = null;
@@ -226,10 +226,10 @@
       // untuk menyelesaikan kemungkinan auto-reset, lalu kirim konfigurasi satu kali.
       // Jika setup() sedang mencoba Wi-Fi lama, command tetap menunggu di buffer USB
       // sampai loop() mulai berjalan; karena itu konfirmasi diberi timeout lebih panjang.
-      setNetworkStatus('USB tersambung. Menyiapkan Akar untuk menerima Wi-Fi…', 'warn');
+      setNetworkStatus('USB tersambung. Menyiapkan Nusa untuk menerima Wi-Fi…', 'warn');
       await new Promise(resolve => setTimeout(resolve, 1800));
       serialText.clear();
-      setNetworkStatus('Akar siap. Mengirim konfigurasi Wi-Fi dan backend…', 'warn');
+      setNetworkStatus('Nusa siap. Mengirim konfigurasi Wi-Fi dan backend…', 'warn');
       const command = `ALUKA_CONFIG|${encodeURIComponent(ssid)}|${encodeURIComponent(password)}|${encodeURIComponent(host)}|${port}\n`;
       await writer.write(encoder.encode(command));
       writer.releaseLock();
@@ -251,7 +251,7 @@
           finished = true;
           networkConfigState.textContent = 'WIFI CONNECTED';
           networkConfigState.className = 'usb-state-pill ready';
-          setNetworkStatus(`Wi-Fi berhasil tersambung. IP Akar: ${connected[1].trim()}. Pastikan laptop/backend memakai Wi-Fi/router yang sama, lalu cek dashboard koneksi lokal di bawah.`, 'ready');
+          setNetworkStatus(`Wi-Fi berhasil tersambung. IP Nusa: ${connected[1].trim()}. Pastikan laptop/backend memakai Wi-Fi/router yang sama, lalu cek dashboard koneksi lokal di bawah.`, 'ready');
           wifiPasswordInput.value = '';
           break;
         }
@@ -259,7 +259,7 @@
           finished = true;
           networkConfigState.textContent = 'WIFI FAILED';
           networkConfigState.className = 'usb-state-pill bad';
-          setNetworkStatus('Wi-Fi Akar gagal tersambung. Periksa SSID/password. Pilih SSID yang sama persis dengan Wi-Fi laptop tempat backend berjalan; jika laptop memakai hotspot HP, Akar juga harus memakai hotspot itu.', 'error');
+          setNetworkStatus('Wi-Fi Nusa gagal tersambung. Periksa SSID/password. Pilih SSID yang sama persis dengan Wi-Fi laptop tempat backend berjalan; jika laptop memakai hotspot HP, Nusa juga harus memakai hotspot itu.', 'error');
           break;
         }
       }
@@ -271,7 +271,7 @@
           setNetworkStatus('Pengaturan tersimpan di XIAO, tetapi koneksi Wi-Fi belum terkonfirmasi. Pastikan SSID/password benar dan sama dengan Wi-Fi laptop/backend.', 'warn');
           finished = true;
         } else {
-          throw new Error('Akar tidak mengonfirmasi penyimpanan Wi-Fi. Pastikan firmware robot v3.55 masih berjalan dan kabel USB data tetap terhubung, lalu coba simpan sekali lagi.');
+          throw new Error('Nusa tidak mengonfirmasi penyimpanan Wi-Fi. Pastikan firmware robot v3.55 masih berjalan dan kabel USB data tetap terhubung, lalu coba simpan sekali lagi.');
         }
       }
     } catch (error) {
@@ -285,7 +285,7 @@
       if (openedHere) {
         try { await selectedPort.close(); } catch (closeError) { console.warn('Serial close:', closeError); }
       }
-      saveNetworkButton.textContent = 'Simpan konfigurasi ke Akar ↗';
+      saveNetworkButton.textContent = 'Simpan konfigurasi ke Nusa ↗';
       saveNetworkButton.disabled = !(secure && serialSupported && !!selectedPort && !installInProgress);
     }
   }
