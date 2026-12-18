@@ -4,10 +4,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="theme-color" content="#050a15">
-<meta name="description" content="AKARNUSA — robot companion, USB installer, konfigurasi jaringan, dan remote control.">
-<title>AKARNUSA — A living intelligence</title>
+<meta name="description" content="NUSA — robot companion, USB installer, konfigurasi jaringan, dan remote control.">
+<title>NUSA — A living intelligence</title>
 <meta name="color-scheme" content="dark">
-<link rel="icon" type="image/svg+xml" href="./assets/akarnusa-mark.svg?v=approved-root-20261216"/>
+<link rel="icon" type="image/svg+xml" href="./assets/nusa-mark.svg?v=nusa-brand-r1-20261218"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Nunito:wght@400;500;600;700;800;900&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet"/>
@@ -82,7 +82,7 @@
 .remote-open-button{min-height:58px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;text-decoration:none;font-weight:800;letter-spacing:.04em}
 @media(max-width:650px){.remote-launch-card{grid-template-columns:1fr;gap:20px;padding:20px 17px}.remote-open-button{width:100%;min-height:60px;white-space:normal}.remote-launch-meta{font-size:8px}}
 </style>
-<style id="angsa-pixel-theme-preview">
+<style id="nusa-pixel-theme-preview">
   :root{
     --bg:#86d9f5;--panel:#fff6d9;--panel2:#e8f6c9;--line:#25465a;--line2:#476a79;
     --text:#19374b;--muted:#496778;--soft:#55717e;--pink:#ffd34e;--pink2:#ffb83d;
@@ -198,9 +198,9 @@
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   </style>
-<style id="angsa-platformer-interactions">
-  .angsa-world-scene{height:450px!important;max-width:980px!important;margin:25px auto 0!important;display:block!important;position:relative!important}
-  .angsa-world-scene:before,.angsa-world-scene:after{display:none!important}
+<style id="nusa-platformer-interactions">
+  .nusa-world-scene{height:450px!important;max-width:980px!important;margin:25px auto 0!important;display:block!important;position:relative!important}
+  .nusa-world-scene:before,.nusa-world-scene:after{display:none!important}
   .game-heading{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;color:#24485b;font:7px 'Press Start 2P',monospace;letter-spacing:0}
   .platform-stage{position:relative;width:100%;height:410px;overflow:hidden;isolation:isolate;border:5px solid #24485b;background:linear-gradient(180deg,#70d4f5 0%,#a8e9fa 67%,#d4f4cf 100%);box-shadow:7px 7px 0 #24485b;cursor:crosshair;touch-action:manipulation;outline:none}
   .platform-stage:focus-visible{outline:4px dashed #d95d2a;outline-offset:3px}
@@ -250,7 +250,7 @@
   .game-hint{position:absolute;z-index:9;left:50%;top:10px;bottom:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);white-space:nowrap;padding:7px 10px;background:#fff4c9;border:3px solid #25465a;box-shadow:3px 3px 0 #25465a;color:#24475b;font:6px 'Press Start 2P',monospace;pointer-events:none}
   .hint-key{display:inline-block;background:#80d66c;border:2px solid #25465a;padding:3px 4px;margin-right:3px}
   @media(max-width:760px){
-    .angsa-world-scene{height:390px!important;margin-top:20px!important}
+    .nusa-world-scene{height:390px!important;margin-top:20px!important}
     .platform-stage{height:350px;border-width:4px}
     .game-heading{font-size:6px}
     .game-ground{height:70px}.game-goose{width:76px;height:76px;bottom:64px}
@@ -259,7 +259,7 @@
     .game-hint{top:7px;bottom:auto;font-size:5px}
   }
   @media(max-width:540px){
-    .angsa-world-scene{height:340px!important;max-width:460px!important;margin-top:16px!important}
+    .nusa-world-scene{height:340px!important;max-width:460px!important;margin-top:16px!important}
     .platform-stage{height:300px;border-width:4px}
     .game-heading{height:25px;font-size:5px}
     .game-ground{height:65px}.ground-grass{height:15px}.ground-tiles{top:20px}
@@ -273,13 +273,13 @@
   }
   @media(prefers-reduced-motion:reduce){.pixel-cloud,.game-goose .goose-body,.platform-stage.is-walking .goose-body,.platform-stage.is-walking .leg-left,.platform-stage.is-walking .leg-right{animation:none!important}.game-coin{animation-duration:.35s}}
 </style>
-<style id="angsa-final-logo-image">
+<style id="nusa-final-logo-image">
   .brand-mark img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}
 </style>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
-<style id="angsa-elegant-redesign">
+<style id="nusa-elegant-redesign">
 :root{
  --bg:#f7f5f0;--panel:#fffefa;--panel2:#f1eee7;--line:#e6e1d8;--line2:#d8d1c6;
  --text:#1d293d;--muted:#697486;--soft:#8d96a2;--pink:#edbcb4;--pink2:#e39c8d;
@@ -310,7 +310,7 @@ a{color:inherit}
 .hero h1 span,.installer-intro h2 span,.section-heading h2 span,.compat-copy h2 span{background:none;color:var(--orange-dark);-webkit-text-fill-color:var(--orange-dark)}
 .hero-copy{max-width:560px;color:#687386;font:400 15px/1.85 var(--sans)}
 .hero-actions{gap:24px;margin-top:27px}.button{border:0;border-radius:999px;background:var(--navy);color:#fff;padding:14px 23px;font:700 11px var(--sans);letter-spacing:.055em;box-shadow:0 7px 18px #1722381b;transition:transform .22s,background .22s,box-shadow .22s}.button span{font-size:16px}.text-link{font-size:12px;font-weight:600;color:#687386}.text-link span{color:var(--orange)}
-.angsa-world-scene{height:470px!important;max-width:1000px!important;margin:28px auto 0!important;display:block!important;position:relative!important}
+.nusa-world-scene{height:470px!important;max-width:1000px!important;margin:28px auto 0!important;display:block!important;position:relative!important}
 .game-heading{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;color:#9b8378;font:700 8px var(--sans);letter-spacing:.17em}
 .platform-stage{position:relative;width:100%;height:420px;overflow:hidden;isolation:isolate;border:1px solid #e0ded4;border-radius:32px;background:linear-gradient(180deg,#eaf1ec 0%,#eef3ed 61%,#eee7dc 100%);box-shadow:0 22px 55px #22334a12;cursor:crosshair;touch-action:manipulation;outline:none}
 .platform-stage:focus-visible{outline:3px solid #d97b4e;outline-offset:4px}
@@ -360,11 +360,11 @@ a{color:inherit}
 .compat-section{padding-top:120px;padding-bottom:30px}.compat-copy h2{margin:20px 0 16px}.compat-copy p{color:#718092;line-height:1.85}.spec-panel{border-top:1px solid #dfd9cf}.spec-row{border-bottom:1px solid #e7e1d8;min-height:62px}.spec-row span{color:#9c948a;font-size:9px;letter-spacing:.15em}.spec-row strong{color:#344157;font-size:12px}
 .safety-note{margin:70px auto 0!important;border:1px solid #e7d8c5!important;background:#faf5ec!important;border-radius:17px!important;max-width:1064px}.safety-symbol{border:1px solid #e6cba9!important;background:#fff9ed;color:#a8753c!important}.safety-note strong{color:var(--navy);font:600 17px var(--display)}.safety-note p{color:#7b8795;line-height:1.8}
 .footer{max-width:1120px;margin-top:82px;border-top:1px solid #e3ddd4;color:#989187;font:700 8px var(--sans);letter-spacing:.15em}.footer .brand{color:var(--navy);font-size:14px}.footer .brand-mark{width:45px;height:45px}
-@media(max-width:760px){.nav{padding:0 20px}.nav-links{gap:14px}.hero{padding:68px 20px 24px}.hero h1{font-size:clamp(43px,8vw,62px)}.angsa-world-scene{height:390px!important}.platform-stage{height:340px}.installer-section,.steps-section,.compat-section{padding-left:22px;padding-right:22px}.installer-intro{align-items:flex-start}.compat-section{grid-template-columns:1fr;gap:30px}.safety-note{margin-left:22px!important;margin-right:22px!important}.footer{margin-left:22px;margin-right:22px}}
-@media(max-width:540px){.nav-wrap{height:66px}.nav{padding:0 15px}.brand{font-size:13px;gap:7px}.brand-mark{width:39px;height:39px}.nav-links{display:none}.nav-cta{font-size:10px;padding:9px 13px}.hero{padding:55px 16px 20px}.hero-kicker{font-size:7px;letter-spacing:.15em}.hero h1{font-size:clamp(38px,10vw,49px);line-height:1.12;margin:21px 0 15px}.hero-copy{font-size:13px;max-width:360px}.hero-actions{gap:16px;flex-wrap:wrap}.button{font-size:10px;padding:13px 17px}.text-link{font-size:11px}.angsa-world-scene{height:300px!important;margin-top:20px!important}.game-heading{font-size:7px}.platform-stage{height:255px;border-radius:22px}.game-sun{width:38px;height:38px}.pixel-cloud{transform:scale(.62);transform-origin:top left}.cloud-b{transform:scale(.48)}.cloud-c{transform:scale(.4)}.hill-back{height:84px}.hill-front{height:108px}.game-ground{height:65px}.ground-tiles{inset:18px 0 0;background-size:66px 28px}.game-goose{width:84px;height:84px;bottom:63px}.brick-block{width:36px;height:34px;border-radius:7px}.brick-one{left:24%;top:39%}.brick-two{left:32%;top:39%}.brick-three{left:51%;top:31%}.brick-four{left:59%;top:31%}.brick-five{left:77%;top:39%}.game-hint{font-size:7px;bottom:10px}.hint-key{font-size:7px;padding:2px 6px}.hero-footnote{font-size:6px;letter-spacing:.1em;gap:12px}.installer-section,.steps-section,.compat-section{padding:78px 16px 0}.section-overline{font-size:8px}.installer-intro{margin:18px 0 23px;flex-direction:column;gap:13px}.installer-intro h2,.section-heading h2,.compat-copy h2{font-size:40px;line-height:1.1}.installer-intro>p,.section-heading>p{font-size:12px}.panel-top{height:auto;min-height:67px;padding:13px 15px}.panel-body{padding:18px 13px}.panel-title strong{font-size:12px}.panel-title small,.panel-version{font-size:7px}.connection-visual{height:68px;gap:120px}.connection-line{width:140px}.connection-node{width:50px;height:50px}.usb-port-card,.network-config-card{padding:16px 13px!important}.install-main{padding:17px 14px;flex-direction:column;align-items:stretch}.install-main-copy h3{font-size:21px!important}.install-main-copy p{font-size:11px}.installer-blocked{font-size:10px}.steps-grid{grid-template-columns:1fr;gap:11px}.step-card{min-height:0;padding:21px}.step-top{margin-bottom:22px}.step-card h3{font-size:22px}.step-card p{font-size:11px}.compat-section{padding-bottom:20px}.spec-row{min-height:53px}.spec-row span{font-size:8px}.spec-row strong{font-size:10px}.safety-note{margin-top:55px!important}.safety-note strong{font-size:16px}.footer{margin-top:60px;padding:20px 16px 27px;font-size:6px;gap:8px}.footer .brand{font-size:11px}.footer .brand-mark{width:35px;height:35px}}
+@media(max-width:760px){.nav{padding:0 20px}.nav-links{gap:14px}.hero{padding:68px 20px 24px}.hero h1{font-size:clamp(43px,8vw,62px)}.nusa-world-scene{height:390px!important}.platform-stage{height:340px}.installer-section,.steps-section,.compat-section{padding-left:22px;padding-right:22px}.installer-intro{align-items:flex-start}.compat-section{grid-template-columns:1fr;gap:30px}.safety-note{margin-left:22px!important;margin-right:22px!important}.footer{margin-left:22px;margin-right:22px}}
+@media(max-width:540px){.nav-wrap{height:66px}.nav{padding:0 15px}.brand{font-size:13px;gap:7px}.brand-mark{width:39px;height:39px}.nav-links{display:none}.nav-cta{font-size:10px;padding:9px 13px}.hero{padding:55px 16px 20px}.hero-kicker{font-size:7px;letter-spacing:.15em}.hero h1{font-size:clamp(38px,10vw,49px);line-height:1.12;margin:21px 0 15px}.hero-copy{font-size:13px;max-width:360px}.hero-actions{gap:16px;flex-wrap:wrap}.button{font-size:10px;padding:13px 17px}.text-link{font-size:11px}.nusa-world-scene{height:300px!important;margin-top:20px!important}.game-heading{font-size:7px}.platform-stage{height:255px;border-radius:22px}.game-sun{width:38px;height:38px}.pixel-cloud{transform:scale(.62);transform-origin:top left}.cloud-b{transform:scale(.48)}.cloud-c{transform:scale(.4)}.hill-back{height:84px}.hill-front{height:108px}.game-ground{height:65px}.ground-tiles{inset:18px 0 0;background-size:66px 28px}.game-goose{width:84px;height:84px;bottom:63px}.brick-block{width:36px;height:34px;border-radius:7px}.brick-one{left:24%;top:39%}.brick-two{left:32%;top:39%}.brick-three{left:51%;top:31%}.brick-four{left:59%;top:31%}.brick-five{left:77%;top:39%}.game-hint{font-size:7px;bottom:10px}.hint-key{font-size:7px;padding:2px 6px}.hero-footnote{font-size:6px;letter-spacing:.1em;gap:12px}.installer-section,.steps-section,.compat-section{padding:78px 16px 0}.section-overline{font-size:8px}.installer-intro{margin:18px 0 23px;flex-direction:column;gap:13px}.installer-intro h2,.section-heading h2,.compat-copy h2{font-size:40px;line-height:1.1}.installer-intro>p,.section-heading>p{font-size:12px}.panel-top{height:auto;min-height:67px;padding:13px 15px}.panel-body{padding:18px 13px}.panel-title strong{font-size:12px}.panel-title small,.panel-version{font-size:7px}.connection-visual{height:68px;gap:120px}.connection-line{width:140px}.connection-node{width:50px;height:50px}.usb-port-card,.network-config-card{padding:16px 13px!important}.install-main{padding:17px 14px;flex-direction:column;align-items:stretch}.install-main-copy h3{font-size:21px!important}.install-main-copy p{font-size:11px}.installer-blocked{font-size:10px}.steps-grid{grid-template-columns:1fr;gap:11px}.step-card{min-height:0;padding:21px}.step-top{margin-bottom:22px}.step-card h3{font-size:22px}.step-card p{font-size:11px}.compat-section{padding-bottom:20px}.spec-row{min-height:53px}.spec-row span{font-size:8px}.spec-row strong{font-size:10px}.safety-note{margin-top:55px!important}.safety-note strong{font-size:16px}.footer{margin-top:60px;padding:20px 16px 27px;font-size:6px;gap:8px}.footer .brand{font-size:11px}.footer .brand-mark{width:35px;height:35px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
-<style id="angsa-editorial-polish-v2">
+<style id="nusa-editorial-polish-v2">
 /* Navigation: make the Remote action clearly readable. */
 .nav-wrap{height:72px}
 .nav-links{font-size:13px;gap:30px}
@@ -442,7 +442,7 @@ a{color:inherit}
   .spec-row strong{font-size:13px!important}
 }
 </style>
-<style id="angsa-warm-accent-v3">
+<style id="nusa-warm-accent-v3">
 /* Remove the odd sage-green tile in Network setup; keep the elegant ivory/orange palette. */
 .network-config-card .usb-port-icon{
   color:#c96d43!important;
@@ -451,7 +451,7 @@ a{color:inherit}
   box-shadow:none!important;
 }
 </style>
-<style id="angsa-remote-cta-size-fix">
+<style id="nusa-remote-cta-size-fix">
   /* Keep the top-right Remote button compact while making its label easier to read. */
   .nav-cta {
     font-size: 13px !important;
@@ -469,7 +469,7 @@ a{color:inherit}
     .nav-cta span { font-size: 13px !important; }
   }
 </style>
-<style id="angsa-compatibility-neutral-v5">
+<style id="nusa-compatibility-neutral-v5">
 /* Compatibility section: remove the leftover retro green panel and harmonize with the ivory editorial theme. */
 #compatibility.compat-section {
   background: transparent !important;
@@ -510,7 +510,7 @@ a{color:inherit}
   color: #344157 !important;
 }
 </style>
-<style id="angsa-remove-shadows-v6">
+<style id="nusa-remove-shadows-v6">
 /* Hilangkan seluruh efek bayangan, tetapi pertahankan outline dan border. */
 *, *::before, *::after {
   box-shadow: none !important;
@@ -518,7 +518,7 @@ a{color:inherit}
   filter: none !important;
 }
 </style>
-<style id="angsa-remove-offset-box-shadows">
+<style id="nusa-remove-offset-box-shadows">
 /* Pertahankan outline/border; hilangkan hanya bayangan kotak yang menonjol keluar. */
 .nav-wrap,
 .brand-mark,
@@ -554,7 +554,7 @@ a{color:inherit}
   box-shadow: none !important;
 }
 </style>
-<style id="angsa-v9-compatibility-label-contrast">
+<style id="nusa-v9-compatibility-label-contrast">
 /* Darken the compatibility metadata labels for clearer contrast. */
 #compatibility .spec-row span {
   color: #344157 !important;
@@ -562,7 +562,7 @@ a{color:inherit}
 }
 </style>
 
-<style id="angsa-remote-arrow-mobile-alignment">
+<style id="nusa-remote-arrow-mobile-alignment">
   /* Keep the Remote label and arrow on one centered line on every screen size. */
   .nav-cta {
     display: inline-flex !important;
@@ -592,7 +592,7 @@ a{color:inherit}
 </style>
 
 
-<style id="angsa-logo-size-adjustment">
+<style id="nusa-logo-size-adjustment">
 .nav .brand-mark{width:32px!important;height:32px!important;flex:0 0 32px!important}
 .nav .brand-mark img{width:100%!important;height:100%!important}
 .footer .brand-mark{width:31px!important;height:31px!important;flex:0 0 31px!important}
@@ -604,7 +604,7 @@ a{color:inherit}
 </style>
 
 
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><style id="akarnusa-eywa-theme">:root{color-scheme:dark!important;--bg:#050a15!important;--panel:#0b1725!important;--panel2:#101f30!important;--line:#1c394c!important;--line2:#31596b!important;--text:#eafaff!important;--muted:#a3c1ca!important;--soft:#718f9c!important;--pink:#7eeaf0!important;--pink2:#9b9bff!important;--navy:#071321!important;--orange:#71e9ee!important;--orange-dark:#918dff!important;--sage:#102a37!important;--max:1160px!important;--sans:'Manrope',system-ui,sans-serif!important;--display:'Exo 2','Manrope',sans-serif!important}html,body{background:#050a15!important;color:#eafaff!important}body{background:radial-gradient(ellipse at 50% -12%,#123044 0,transparent 46%),radial-gradient(ellipse at 92% 65%,#29275a50 0,transparent 34%),#050a15!important;font-family:'Manrope',sans-serif!important;isolation:isolate}body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 40%,transparent 20%,#02050bcc 100%)}.eywa-network,.eywa-spores{position:fixed;inset:0;z-index:0;pointer-events:none}.eywa-network{opacity:.32;mix-blend-mode:screen}.eywa-network svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #64dff455)}.eywa-network .glow{filter:blur(3px);opacity:.26}.eywa-spores{opacity:.3;background-image:radial-gradient(circle at 17% 18%,#b2fbff 0 1px,transparent 2px),radial-gradient(circle at 76% 28%,#9c9aff 0 1px,transparent 2px),radial-gradient(circle at 63% 76%,#7ce8ed 0 1px,transparent 2px),radial-gradient(circle at 34% 88%,#a5caff 0 1px,transparent 2px);animation:akarnusa-drift 18s ease-in-out infinite alternate}body>header,body>main,body>footer{position:relative;z-index:2}.ambient-one{background:#31d8e8!important}.ambient-two{background:#7771fa!important}.nav-wrap{background:#050b16d9!important;border-color:#64dbe52b!important;backdrop-filter:blur(24px)!important}.brand{color:#f1fdff!important;font-family:'Exo 2',sans-serif!important;letter-spacing:.16em!important}.brand-mark,.brand-mark img{width:34px!important;height:34px!important}.brand-mark img{filter:drop-shadow(0 0 9px #68e9ec75)!important}.nav-links{color:#9dbbc5!important}.nav-links a:hover,.text-link:hover{color:#d6ffff!important}.nav-cta,.button,.button-primary,.install-button{background:linear-gradient(110deg,#7cebf0,#9b9bff)!important;color:#06111c!important;border:1px solid #b2ffff65!important;border-radius:999px!important;box-shadow:0 0 22px #54dce52a!important}.nav-cta:hover,.button:hover,.button-primary:hover,.install-button:hover{filter:brightness(1.08)!important;box-shadow:0 0 28px #67e5ef65!important;transform:none!important}.hero-kicker,.section-overline,.step-top span{color:#8debf1!important}.live-dot,.status-light{background:#72e7df!important;box-shadow:0 0 13px #72e7df99!important}.installer-intro h2,.section-heading h2,.compat-copy h2{color:#edfcff!important;font-family:'Exo 2',sans-serif!important}.installer-intro h2 span,.section-heading h2 span,.compat-copy h2 span{background:linear-gradient(100deg,#e6ffff,#71e7ef 45%,#a7a0ff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}.installer-intro>p,.section-heading>p,.compat-copy p{color:#a5c2cb!important}.installer-panel,.usb-port-card,.network-config-card,.step-card,.install-main,.safety-note{background:linear-gradient(145deg,#0c1a29ed,#081320ed)!important;border:1px solid #3a9aad55!important;border-radius:20px!important;box-shadow:0 18px 70px #0007,0 0 28px #51e0ed0b!important;color:#eafaff!important}.installer-panel:before,.usb-port-card:before,.network-config-card:before{background:linear-gradient(135deg,#77eef210,transparent 35%,#9c91ff0c 75%,transparent)!important}.panel-top{border-color:#4c9aa72b!important}.panel-icon,.usb-port-icon{background:#66dbe51b!important;border-color:#55c8d45c!important;color:#8af4f2!important}.panel-title strong,.install-main-copy h3,.step-card h3,.safety-note strong{color:#e8fbff!important;font-family:'Exo 2',sans-serif!important}.panel-title small,.panel-version,.installer-caption,.step-card p,.safety-note p{color:#91adb8!important}.connection-line{border-color:#4c8c9b!important}.connection-node{background:#0b2332!important;border-color:#4d8c9d!important;color:#bfeef1!important}.node-board{color:#80f1f1!important;border-color:#63cdd8!important;background:#10313b!important}.panel-status,.install-main-copy p,.installer-blocked{color:#9ebbc4!important}.install-main{background:linear-gradient(120deg,#0a1826,#0d2130)!important}.blocked-mark,.safety-symbol{border-color:#4d9aa5!important;color:#9af3f1!important}.usb-state-pill{background:#091824!important;border-color:#356273!important;color:#b2d4dc!important}.usb-state-pill.ready{color:#a7f6dc!important;border-color:#4caa91!important;background:#0c302c!important}.usb-state-pill.warn{color:#ffe0a6!important;border-color:#9b7a43!important;background:#302716!important}.usb-state-pill.bad{color:#ffb8c5!important;border-color:#99515f!important;background:#321c29!important}.usb-select-wrap>span,.network-config-card label{color:#8fbbc6!important}input,select,textarea,.usb-select-wrap select,.network-config-card input{background:#06111c!important;color:#ecfcff!important;border:1px solid #31596a!important}input:focus,select:focus,textarea:focus{border-color:#72e7ef!important;box-shadow:0 0 0 3px #6ce7ee23!important}.spec-panel{border-color:#285062!important}.spec-row{border-color:#244252!important}.spec-row span{color:#82a9b5!important}.spec-row strong{color:#e2f8fb!important}.footer{border-color:#4c8b9b3b!important;color:#72909c!important}.footer .brand{color:#e9fbff!important}::selection{background:#62dfe7;color:#04101a}@keyframes akarnusa-drift{to{transform:translateY(-14px)}}@media(max-width:760px){.eywa-network{opacity:.24}.eywa-spores{opacity:.2}}@media(max-width:540px){.hero h1{font-size:clamp(40px,11vw,54px)!important}.eywa-network{opacity:.19}}@media(prefers-reduced-motion:reduce){.eywa-spores{animation:none!important}}</style><script id="akarnusa-remove-leaked-font-import">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><style id="nusa-eywa-theme">:root{color-scheme:dark!important;--bg:#050a15!important;--panel:#0b1725!important;--panel2:#101f30!important;--line:#1c394c!important;--line2:#31596b!important;--text:#eafaff!important;--muted:#a3c1ca!important;--soft:#718f9c!important;--pink:#7eeaf0!important;--pink2:#9b9bff!important;--navy:#071321!important;--orange:#71e9ee!important;--orange-dark:#918dff!important;--sage:#102a37!important;--max:1160px!important;--sans:'Manrope',system-ui,sans-serif!important;--display:'Exo 2','Manrope',sans-serif!important}html,body{background:#050a15!important;color:#eafaff!important}body{background:radial-gradient(ellipse at 50% -12%,#123044 0,transparent 46%),radial-gradient(ellipse at 92% 65%,#29275a50 0,transparent 34%),#050a15!important;font-family:'Manrope',sans-serif!important;isolation:isolate}body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 40%,transparent 20%,#02050bcc 100%)}.eywa-network,.eywa-spores{position:fixed;inset:0;z-index:0;pointer-events:none}.eywa-network{opacity:.32;mix-blend-mode:screen}.eywa-network svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #64dff455)}.eywa-network .glow{filter:blur(3px);opacity:.26}.eywa-spores{opacity:.3;background-image:radial-gradient(circle at 17% 18%,#b2fbff 0 1px,transparent 2px),radial-gradient(circle at 76% 28%,#9c9aff 0 1px,transparent 2px),radial-gradient(circle at 63% 76%,#7ce8ed 0 1px,transparent 2px),radial-gradient(circle at 34% 88%,#a5caff 0 1px,transparent 2px);animation:nusa-drift 18s ease-in-out infinite alternate}body>header,body>main,body>footer{position:relative;z-index:2}.ambient-one{background:#31d8e8!important}.ambient-two{background:#7771fa!important}.nav-wrap{background:#050b16d9!important;border-color:#64dbe52b!important;backdrop-filter:blur(24px)!important}.brand{color:#f1fdff!important;font-family:'Exo 2',sans-serif!important;letter-spacing:.16em!important}.brand-mark,.brand-mark img{width:34px!important;height:34px!important}.brand-mark img{filter:drop-shadow(0 0 9px #68e9ec75)!important}.nav-links{color:#9dbbc5!important}.nav-links a:hover,.text-link:hover{color:#d6ffff!important}.nav-cta,.button,.button-primary,.install-button{background:linear-gradient(110deg,#7cebf0,#9b9bff)!important;color:#06111c!important;border:1px solid #b2ffff65!important;border-radius:999px!important;box-shadow:0 0 22px #54dce52a!important}.nav-cta:hover,.button:hover,.button-primary:hover,.install-button:hover{filter:brightness(1.08)!important;box-shadow:0 0 28px #67e5ef65!important;transform:none!important}.hero-kicker,.section-overline,.step-top span{color:#8debf1!important}.live-dot,.status-light{background:#72e7df!important;box-shadow:0 0 13px #72e7df99!important}.installer-intro h2,.section-heading h2,.compat-copy h2{color:#edfcff!important;font-family:'Exo 2',sans-serif!important}.installer-intro h2 span,.section-heading h2 span,.compat-copy h2 span{background:linear-gradient(100deg,#e6ffff,#71e7ef 45%,#a7a0ff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}.installer-intro>p,.section-heading>p,.compat-copy p{color:#a5c2cb!important}.installer-panel,.usb-port-card,.network-config-card,.step-card,.install-main,.safety-note{background:linear-gradient(145deg,#0c1a29ed,#081320ed)!important;border:1px solid #3a9aad55!important;border-radius:20px!important;box-shadow:0 18px 70px #0007,0 0 28px #51e0ed0b!important;color:#eafaff!important}.installer-panel:before,.usb-port-card:before,.network-config-card:before{background:linear-gradient(135deg,#77eef210,transparent 35%,#9c91ff0c 75%,transparent)!important}.panel-top{border-color:#4c9aa72b!important}.panel-icon,.usb-port-icon{background:#66dbe51b!important;border-color:#55c8d45c!important;color:#8af4f2!important}.panel-title strong,.install-main-copy h3,.step-card h3,.safety-note strong{color:#e8fbff!important;font-family:'Exo 2',sans-serif!important}.panel-title small,.panel-version,.installer-caption,.step-card p,.safety-note p{color:#91adb8!important}.connection-line{border-color:#4c8c9b!important}.connection-node{background:#0b2332!important;border-color:#4d8c9d!important;color:#bfeef1!important}.node-board{color:#80f1f1!important;border-color:#63cdd8!important;background:#10313b!important}.panel-status,.install-main-copy p,.installer-blocked{color:#9ebbc4!important}.install-main{background:linear-gradient(120deg,#0a1826,#0d2130)!important}.blocked-mark,.safety-symbol{border-color:#4d9aa5!important;color:#9af3f1!important}.usb-state-pill{background:#091824!important;border-color:#356273!important;color:#b2d4dc!important}.usb-state-pill.ready{color:#a7f6dc!important;border-color:#4caa91!important;background:#0c302c!important}.usb-state-pill.warn{color:#ffe0a6!important;border-color:#9b7a43!important;background:#302716!important}.usb-state-pill.bad{color:#ffb8c5!important;border-color:#99515f!important;background:#321c29!important}.usb-select-wrap>span,.network-config-card label{color:#8fbbc6!important}input,select,textarea,.usb-select-wrap select,.network-config-card input{background:#06111c!important;color:#ecfcff!important;border:1px solid #31596a!important}input:focus,select:focus,textarea:focus{border-color:#72e7ef!important;box-shadow:0 0 0 3px #6ce7ee23!important}.spec-panel{border-color:#285062!important}.spec-row{border-color:#244252!important}.spec-row span{color:#82a9b5!important}.spec-row strong{color:#e2f8fb!important}.footer{border-color:#4c8b9b3b!important;color:#72909c!important}.footer .brand{color:#e9fbff!important}::selection{background:#62dfe7;color:#04101a}@keyframes nusa-drift{to{transform:translateY(-14px)}}@media(max-width:760px){.eywa-network{opacity:.24}.eywa-spores{opacity:.2}}@media(max-width:540px){.hero h1{font-size:clamp(40px,11vw,54px)!important}.eywa-network{opacity:.19}}@media(prefers-reduced-motion:reduce){.eywa-spores{animation:none!important}}</style><script id="nusa-remove-leaked-font-import">
 (function () {
   function removeLeakedFontImport() {
     var walker = document.createTreeWalker(
@@ -632,7 +632,7 @@ a{color:inherit}
 })();
 </script>
 
-<style id="akarnusa-approved-wordmark-style">
+<style id="nusa-approved-wordmark-style">
 .nav .brand-mark{width:40px!important;height:30px!important;flex:0 0 40px!important;display:grid;place-items:center}
 .nav .brand-mark img{width:100%!important;height:100%!important;object-fit:contain!important}
 .nav .brand-wordmark{display:block;width:156px;height:auto;max-width:none;object-fit:contain;flex:0 0 auto}
@@ -647,7 +647,7 @@ a{color:inherit}
 }
 </style>
 
-<style id="akarnusa-color-harmony-v1">
+<style id="nusa-color-harmony-v1">
 :root{--ak-bg:#050a15;--ak-surface:#0b1928;--ak-surface2:#102438;--ak-border:#285062;--ak-text:#e7fbff;--ak-muted:#a0bbc5;--ak-dim:#7395a2;--ak-cyan:#78e8ee;--ak-violet:#a39aff;--ak-success:#82e8ca;--ak-warning:#b5adff;--ak-danger:#ff9eae}
 html,body{background:var(--ak-bg)!important;color:var(--ak-text)!important}
 h1,h2,h3,h4,.panel-title strong,.step-card h3,.install-main-copy h3,.safety-note strong{color:var(--ak-text)!important}
@@ -676,7 +676,7 @@ input:focus,select:focus,textarea:focus,.usb-select-wrap select:focus,.network-f
 .spec-panel{background:#0b1a29!important;border:1px solid #285062!important;border-radius:18px!important}.spec-row{border-color:#24485b!important}.spec-row strong{color:#d9f4f7!important}
 .safety-note{background:linear-gradient(125deg,#0e2030,#101c32)!important}.footer{border-top-color:#28506288!important}::selection{background:#78e8ee;color:#04121c}
 </style>
-<style id="akarnusa-apple-nvidia-spacex-v1">
+<style id="nusa-apple-nvidia-spacex-v1">
 :root{color-scheme:dark;--ak-green:#76b900;--ak-white:#fff}
 html,body{background:#050607!important;color:#fff!important}
 body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;background:radial-gradient(ellipse at 50% -15%,#76b90020,transparent 44%),linear-gradient(180deg,#080a08,#050607 60%,#080b08)!important}
@@ -719,10 +719,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 
-<style id="akarnusa-white-type-contract-v2">
+<style id="nusa-white-type-contract-v2">
 :root{color-scheme:dark!important;--ak-white:#fff;--ak-green:#76b900}
 html,body{color:#fff!important;background-color:#050607!important}
-body :is(*, #akarnusa-white-type-contract-v2){
+body :is(*, #nusa-white-type-contract-v2){
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
   text-shadow:none!important;
@@ -743,7 +743,7 @@ body ::selection{background:#76b900!important;color:#fff!important;-webkit-text-
 </style>
 
 
-<style id="akarnusa-remove-yellow-panel-headers-v1">
+<style id="nusa-remove-yellow-panel-headers-v1">
 /* Replace the legacy yellow/pixel header treatment with the graphite system. */
 .installer-panel>.panel-top,
 .installer-panel.remote-panel>.panel-top,
@@ -780,14 +780,14 @@ body ::selection{background:#76b900!important;color:#fff!important;-webkit-text-
 }
 </style>
 
-<style id="akarnusa-usb-network-icons-v2">
+<style id="nusa-usb-network-icons-v2">
 /* Match the reference USB glyph and give Network Setup its own Wi-Fi icon. */
 .usb-port-icon svg,.network-setup-icon svg{width:22px!important;height:22px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 .network-config-card .network-setup-icon{width:38px!important;height:38px!important;flex:0 0 auto!important;display:grid!important;place-items:center!important;color:#fff!important;background:rgba(118,185,0,.13)!important;border:1px solid rgba(118,185,0,.48)!important;border-radius:12px!important;box-shadow:none!important}
 .usb-port-icon{color:#fff!important;background:rgba(118,185,0,.13)!important;border:1px solid rgba(118,185,0,.48)!important;border-radius:12px!important}
 </style>
 
-<style id="akarnusa-soft-apple-cards-v1">
+<style id="nusa-soft-apple-cards-v1">
 /* Soft, layered card treatment for the Firmware and Remote Control panels. */
 .installer-panel,
 .installer-panel.remote-panel{
@@ -914,7 +914,7 @@ body ::selection{background:#76b900!important;color:#fff!important;-webkit-text-
 </style>
 
 
-<style id="akarnusa-headline-copy-v1">
+<style id="nusa-headline-copy-v1">
 /* Keep the compatibility headline clean and solid white. */
 body #compatibility #compatibility-highlight{
   background:none!important;
@@ -925,9 +925,9 @@ body #compatibility #compatibility-highlight{
 }
 </style>
 
-<style id="akarnusa-white-remote-buttons-v1">
+<style id="nusa-white-remote-buttons-v1">
 /* White buttons with black labels: navigation Remote and Remote Control launch only. */
-body :is(a.nav-cta, a.remote-open-button, #akarnusa-white-type-contract-v2){
+body :is(a.nav-cta, a.remote-open-button, #nusa-white-type-contract-v2){
   background:#fff!important;
   background-image:none!important;
   color:#090b08!important;
@@ -935,7 +935,7 @@ body :is(a.nav-cta, a.remote-open-button, #akarnusa-white-type-contract-v2){
   border:1px solid rgba(255,255,255,.92)!important;
   box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.8)!important;
 }
-body :is(a.nav-cta, a.remote-open-button, #akarnusa-white-type-contract-v2):hover{
+body :is(a.nav-cta, a.remote-open-button, #nusa-white-type-contract-v2):hover{
   background:#e9ece7!important;
   background-image:none!important;
   color:#050605!important;
@@ -944,12 +944,12 @@ body :is(a.nav-cta, a.remote-open-button, #akarnusa-white-type-contract-v2):hove
   box-shadow:0 11px 28px rgba(0,0,0,.3)!important;
   transform:translateY(-1px)!important;
 }
-body :is(a.nav-cta, a.remote-open-button, #akarnusa-white-type-contract-v2) span{
+body :is(a.nav-cta, a.remote-open-button, #nusa-white-type-contract-v2) span{
   color:#090b08!important;
   -webkit-text-fill-color:#090b08!important;
 }
 </style>
-<style id="akarnusa-clean-background-v1">
+<style id="nusa-clean-background-v1">
 /* Remove decorative glows and branching background artwork; keep the canvas neutral. */
 html,body{
   background:#050607!important;
@@ -975,7 +975,7 @@ body::before,body::after{
 }
 </style>
 
-<style id="akarnusa-open-editorial-layout-v1">
+<style id="nusa-open-editorial-layout-v1">
 /* Open editorial layout: remove oversized wrappers and let section dividers do the grouping. */
 #installer>.installer-panel,
 #remote-control>.installer-panel{
@@ -1202,8 +1202,8 @@ body::before,body::after{
 </style>
 
 
-<style id="akarnusa-green-dashed-lines-v1">
-/* Match dashed separators and detail lines to the AKAR brand green. */
+<style id="nusa-green-dashed-lines-v1">
+/* Match dashed separators and detail lines to the NUSA brand green. */
 .connection-line{
   border-top-color:#76b900!important;
 }
@@ -1227,7 +1227,7 @@ body::before,body::after{
 
 
 
-<style id="akarnusa-unified-section-lines-v2">
+<style id="nusa-unified-section-lines-v2">
 /* Open editorial sections: shared full-bleed horizontal rules, never boxed cards. */
 #installer.installer-section,
 #remote-control.installer-section{
@@ -1317,7 +1317,7 @@ body::before,body::after{
 </style>
 
 
-<style id="akarnusa-full-width-sections-v3">
+<style id="nusa-full-width-sections-v3">
 /* Full-bleed editorial sections: one divider between sections, no repeated inner rules. */
 #installer.installer-section,
 #remote-control.installer-section,
@@ -1572,16 +1572,16 @@ body::before,body::after{
 <body>
 <header class="nav-wrap" id="top">
 <nav aria-label="Navigasi utama" class="nav">
-<a aria-label="AKARNUSA home" class="brand" href="#top">
-<span aria-hidden="true" class="brand-mark"><img alt="" src="./assets/akarnusa-mark.svg?v=approved-root-20261216"/></span>
-<img class="brand-wordmark" alt="AKARNUSA" src="./assets/akarnusa-wordmark.svg?v=exact-letter-20261216"/>
+<a aria-label="NUSA home" class="brand" href="#top">
+<span aria-hidden="true" class="brand-mark"><img alt="" src="./assets/nusa-mark.svg?v=nusa-brand-r1-20261218"/></span>
+<img class="brand-wordmark" alt="NUSA" src="./assets/nusa-wordmark.svg?v=nusa-wordmark-r1-20261218"/>
 </a>
 <div class="nav-links"><a href="#installer">Installer</a><a href="#remote-control">Remote Control</a><a href="#how-it-works">Cara kerja</a><a href="#compatibility">Kompatibilitas</a></div>
 </nav>
 </header>
 <main>
 <section class="installer-section" id="installer">
-<div class="installer-intro"><div><h2>AYO siapkan<br/><span>Akar kesayanganmu.</span></h2></div></div>
+<div class="installer-intro"><div><h2>AYO siapkan<br/><span>Nusa kesayanganmu.</span></h2></div></div>
 <div class="installer-panel">
 
 <div class="panel-body">
@@ -1591,7 +1591,7 @@ body::before,body::after{
 <div class="usb-port-head">
 <div class="usb-port-heading">
 <span aria-hidden="true" class="usb-port-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="7" r="1"></circle><circle cx="4" cy="20" r="1"></circle><path d="M4.7 19.3 19 5"></path><path d="m21 3-3 1 2 2Z"></path><path d="M9.26 7.68 5 12l2 5"></path><path d="m10 14 5 2 3.5-3.5"></path><path d="m18 12 1-1 1 1-1 1Z"></path></svg></span>
-<div><strong id="usb-port-title">USB device</strong><small>SELECT YOUR AKAR BOARD</small></div>
+<div><strong id="usb-port-title">USB device</strong><small>SELECT YOUR NUSA BOARD</small></div>
 </div>
 <span class="usb-state-pill" id="usb-port-state">NOT SELECTED</span>
 </div>
@@ -1614,11 +1614,11 @@ body::before,body::after{
 <div class="network-config-head">
 <div class="usb-port-heading">
 <span aria-hidden="true" class="network-setup-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a16 16 0 0 1 20 0"></path><path d="M5 12a11 11 0 0 1 14 0"></path><path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"></path><path d="M12 19h.01"></path></svg></span>
-<div><strong id="network-config-title">Network setup</strong><small>CONFIGURE AKAR AFTER FLASHING</small></div>
+<div><strong id="network-config-title">Network setup</strong><small>CONFIGURE NUSA AFTER FLASHING</small></div>
 </div>
 <span class="usb-state-pill" id="network-config-state">WAITING FOR USB</span>
 </div>
-<p class="network-config-copy">Masukkan jaringan Wi-Fi yang akan dipakai Akar. Alamat backend laptop akan ditemukan otomatis selama laptop dan Akar berada pada jaringan Wi-Fi yang sama. Konfigurasi dikirim langsung ke XIAO melalui kabel USB.</p>
+<p class="network-config-copy">Masukkan jaringan Wi-Fi yang akan dipakai Nusa. Alamat backend laptop akan ditemukan otomatis selama laptop dan Nusa berada pada jaringan Wi-Fi yang sama. Konfigurasi dikirim langsung ke XIAO melalui kabel USB.</p>
 <form autocomplete="off" id="network-config-form">
 <div class="network-field-grid">
 <label class="network-field"><span>Wi-Fi name (SSID)</span><input autocomplete="off" id="wifi-ssid" maxlength="32" name="ssid" placeholder="Nama Wi-Fi / hotspot" required="" type="text"/></label>
@@ -1627,7 +1627,7 @@ body::before,body::after{
 <label class="network-field network-port-field"><span>Backend audio port</span><input aria-readonly="true" id="backend-port" max="65535" min="1" name="port" readonly="" required="" type="number" value="82"/></label>
 </div>
 <div class="network-config-actions">
-<button class="button button-secondary" disabled="" id="save-network-button" type="submit">Simpan konfigurasi ke Akar <span>↗</span></button>
+<button class="button button-secondary" disabled="" id="save-network-button" type="submit">Simpan konfigurasi ke Nusa <span>↗</span></button>
 <span aria-live="polite" class="network-config-status" id="network-config-status" role="status">Pilih port USB terlebih dahulu untuk mengaktifkan konfigurasi jaringan.</span>
 </div>
 </form>
@@ -1642,7 +1642,7 @@ body::before,body::after{
 </section>
 <section class="installer-section remote-control-section" id="remote-control">
 <div class="installer-intro">
-<div><h2>Kendali yang sederhana.<br/><span>Akar selalu dekat.</span></h2></div>
+<div><h2>Kendali yang sederhana.<br/><span>Nusa selalu dekat.</span></h2></div>
 </div>
 <div class="installer-panel remote-panel">
 
@@ -1650,7 +1650,7 @@ body::before,body::after{
 <div class="remote-launch-card">
 <div class="remote-launch-copy">
 <h3>Gerak lembut, kendali sederhana.</h3>
-<p>Tekan tombol di bawah untuk membuka halaman kendali Akar. Halaman kendali terbuka terpisah agar tombol gerak, status robot, dan pengaturan jarak mendapat ruang layar penuh.</p>
+<p>Tekan tombol di bawah untuk membuka halaman kendali Nusa. Halaman kendali terbuka terpisah agar tombol gerak, status robot, dan pengaturan jarak mendapat ruang layar penuh.</p>
 </div>
 <a class="button button-primary remote-open-button" data-remote-link="" href="./remote.html">BUKA REMOTE CONTROL <span style="color:#090b08!important;-webkit-text-fill-color:#090b08!important">↗</span></a>
 </div>
@@ -1662,7 +1662,7 @@ body::before,body::after{
 <div class="steps-grid">
 <article class="step-card"><div class="step-top"><span>01</span><svg viewbox="0 0 40 40"><rect height="18" rx="3" width="24" x="8" y="9"></rect><path d="M15 27v5m10-5v5m-5-18v10m-4-4 4 4 4-4"></path></svg></div><h3>Hubungkan.</h3><p>Hubungkan XIAO ESP32-S3 ke laptop dengan kabel USB-C yang mendukung transfer data.</p></article>
 <article class="step-card"><div class="step-top"><span>02</span><svg viewbox="0 0 40 40"><rect height="24" rx="4" width="26" x="7" y="8"></rect><path d="M12 15h16m-16 6h9m-9 6h13"></path></svg></div><h3>Pilih perangkat.</h3><p>Sambungkan USB, pilih port serial XIAO ESP32-S3 di bagian installer, lalu lanjutkan proses flash.</p></article>
-<article class="step-card"><div class="step-top"><span>03</span><svg viewbox="0 0 40 40"><path d="m20 5 4.2 10.8L35 20l-10.8 4.2L20 35l-4.2-10.8L5 20l10.8-4.2L20 5Z"></path><path d="m15 20 3.2 3.2 7-7"></path></svg></div><h3>Mulai bergerak.</h3><p>Tunggu sampai proses selesai. Papan akan restart dan menjalankan firmware Akar.</p></article>
+<article class="step-card"><div class="step-top"><span>03</span><svg viewbox="0 0 40 40"><path d="m20 5 4.2 10.8L35 20l-10.8 4.2L20 35l-4.2-10.8L5 20l10.8-4.2L20 5Z"></path><path d="m15 20 3.2 3.2 7-7"></path></svg></div><h3>Mulai bergerak.</h3><p>Tunggu sampai proses selesai. Papan akan restart dan menjalankan firmware Nusa.</p></article>
 </div>
 </section>
 <section class="compat-section" id="compatibility">
@@ -1671,7 +1671,7 @@ body::before,body::after{
 </section>
 <section class="safety-note"><div class="safety-symbol">i</div><div><strong>CATATAN PENTING</strong><p>Lepaskan baterai dan sumber daya eksternal robot selama proses flash. Setelah flash selesai, Wi-Fi yang sudah tersimpan tetap dipakai dan alamat backend laptop dicari otomatis.</p></div></section>
 </main>
-<footer class="footer"><a class="brand" href="#top"><span aria-hidden="true" class="brand-mark"><img alt="" src="./assets/akarnusa-mark.svg?v=approved-root-20261216"/></span><img class="brand-wordmark" alt="AKARNUSA" src="./assets/akarnusa-wordmark.svg?v=exact-letter-20261216"/></a><span>MADE TO MOVE WITH YOU.</span><span>© 2026 AKARNUSA</span></footer>
+<footer class="footer"><a class="brand" href="#top"><span aria-hidden="true" class="brand-mark"><img alt="" src="./assets/nusa-mark.svg?v=nusa-brand-r1-20261218"/></span><img class="brand-wordmark" alt="NUSA" src="./assets/nusa-wordmark.svg?v=nusa-wordmark-r1-20261218"/></a><span>MADE TO MOVE WITH YOU.</span><span>© 2026 NUSA</span></footer>
 <script>
 (() => {
   const localBackend = location.port === '8000';
@@ -1690,7 +1690,7 @@ body::before,body::after{
 
 
 
-<script id="angsa-logo-one-click-top">
+<script id="nusa-logo-one-click-top">
 (() => {
   const logos = document.querySelectorAll('a.brand');
   logos.forEach((logo) => {
